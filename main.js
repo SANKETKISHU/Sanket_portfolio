@@ -39,7 +39,7 @@
 
   // Scroll reveal
   const revealTargets = $$(
-    '.sec > *, .hero > *, .num, .skill-item, .edu-card, .tl-company, .proj, .certs'
+    '.sec > *, .hero > *, .num, .skill-item, .edu-card, .tl-company, .proj, .certs, .terminal'
   );
   revealTargets.forEach(el => el.classList.add('reveal'));
 
@@ -77,6 +77,62 @@
     nav.classList.toggle('scrolled', scrollY > 50);
     bar.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`;
   }, { passive: true });
+
+  // Terminal animation
+  const termBody = $('#termBody');
+  if (termBody) {
+    const lines = [...termBody.children];
+    let idx = 0;
+    const termIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        termIO.unobserve(e.target);
+        runTerminal();
+      });
+    }, { threshold: 0.3 });
+    termIO.observe(termBody.closest('.terminal'));
+
+    function runTerminal() {
+      if (idx >= lines.length) return;
+      const line = lines[idx];
+      line.classList.remove('hidden');
+
+      if (line.classList.contains('prompt')) {
+        const cmd = line.querySelector('.term-cmd');
+        if (cmd) {
+          const text = cmd.dataset.text || '';
+          let ci = 0;
+          cmd.textContent = '';
+          const typeInterval = setInterval(() => {
+            cmd.textContent = text.slice(0, ++ci);
+            if (ci >= text.length) {
+              clearInterval(typeInterval);
+              cmd.classList.add('done');
+              idx++;
+              setTimeout(runTerminal, 300);
+            }
+          }, 35);
+        } else {
+          idx++;
+          setTimeout(runTerminal, 100);
+        }
+      } else if (line.classList.contains('cursor')) {
+        // last line — just show it
+      } else {
+        idx++;
+        const isMuted = line.querySelector('.term-muted');
+        if (isMuted) {
+          setTimeout(() => {
+            isMuted.textContent = isMuted.textContent.replace('⠋', '✓');
+            isMuted.style.color = '#28c840';
+            setTimeout(runTerminal, 200);
+          }, 600);
+        } else {
+          setTimeout(runTerminal, 120);
+        }
+      }
+    }
+  }
 
   // Particle network — white on black
   const cv = $('#bg');
