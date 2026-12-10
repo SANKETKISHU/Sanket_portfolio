@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanket Choudhary — Backend & Automation Engineer</title>
+<meta name="description" content="Sanket Choudhary — Operation Automation Engineer at Blitz. Apache Airflow, AWS, Python, Java Spring Boot. Bengaluru.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="loader" id="loader"><div class="loader-bar"></div></div>
+<div class="progress" id="progress"></div>
+<canvas id="bg"></canvas>
+<div class="grain"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <nav class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="nav-cv" href="assets/SANKET_CHOUDHARY_CV.pdf" download>Resume ↓</a>
+</header>
+
+<main>
+
+<!-- HERO — big centered photo, name below -->
+<section class="hero" id="home">
+  <div class="hero-photo">
+    <div class="photo-glow" id="photoGlow"></div>
+    <img src="assets/profile.png" alt="Sanket Choudhary" width="675" height="900">
+  </div>
+  <h1>Sanket Choudhary</h1>
+  <p class="hero-title"><span id="typed"></span><span class="caret">|</span></p>
+  <p class="hero-loc">Bengaluru, India</p>
+  <p class="hero-desc">I build the automation layer behind logistics — Airflow pipelines, serverless AWS services, fraud verification, and rider communication via Meta at scale.</p>
+  <div class="hero-actions">
+    <a href="assets/SANKET_CHOUDHARY_CV.pdf" download class="btn-fill">Download CV</a>
+    <a href="#contact" class="btn-outline">Contact me</a>
+  </div>
+  <div class="hero-links">
+    <a href="https://github.com/SANKETKISHU" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/sanket-choudhary-2030a819b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="mailto:sanketchoudhary2002@gmail.com">Email ↗</a>
+  </div>
+</section>
+
+<!-- ABOUT + NUMBERS -->
+<section id="about" class="sec">
+  <div class="about-row">
+    <div class="about-text">
+      <div class="sec-label">About</div>
+      <p>Operation Automation Engineer at <strong>Blitz</strong>, building the systems that keep logistics running without manual intervention — scheduled pipelines in Apache Airflow, event-driven services on AWS, fraud-verification workflows, and communication integrations across voice and Meta (WhatsApp).</p>
+      <p>Before automation, I ran L1–L4 product support, cutting MTTR by 30%. That production-first mindset shapes how I build: observable, retry-safe, and quiet when things work.</p>
+    </div>
+    <div class="numbers">
+      <div class="num"><b data-count="159" data-suffix="K+">0</b><span>requests auto-verified</span></div>
+      <div class="num"><b data-count="32" data-suffix="%">0</b><span>riders brought back</span></div>
+      <div class="num"><b data-count="30" data-suffix="%">0</b><span>MTTR reduction</span></div>
+      <div class="num"><b data-count="35" data-suffix="%">0</b><span>less manual effort</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE — LinkedIn-style timeline -->
+<section id="experience" class="sec">
+  <div class="sec-label">Experience</div>
+
+  <div class="timeline">
+    <!-- Blitz -->
+    <div class="tl-company">
+      <div class="tl-company-head">
+        <img src="assets/logos/blitz.svg" alt="Blitz" class="tl-logo">
+        <div>
+          <h3>Blitz</h3>
+          <p class="tl-info">Logistics · Bengaluru, India</p>
+          <p class="tl-tenure">Jan 2025 — Present · <span id="blitzDur"></span></p>
+        </div>
+      </div>
+
+      <div class="tl-roles">
+        <div class="tl-role">
+          <div class="tl-dot"></div>
+          <div class="tl-role-content">
+            <div class="tl-role-head">
+              <h4>Operation Automation Engineer</h4>
+              <span>Aug 2026 — Present</span>
+            </div>
+            <p>Built serverless fraud-verification systems (Lambda) that auto-verified 159K+ failed-delivery requests, flagging ~7% as fake. Designed a full-stack rider retention platform (React, TypeScript, Python) that brought 32% of inactive riders back. Architected Airflow pipelines for document automation, built AWS event-driven integrations for CX calling platforms, and own Meta (WhatsApp) communication journeys via Fyno — cutting manual effort by ~35%.</p>
+          </div>
+        </div>
+
+        <div class="tl-role">
+          <div class="tl-dot"></div>
+          <div class="tl-role-content">
+            <div class="tl-role-head">
+              <h4>Lead, Product Support Engineer</h4>
+              <span>Aug 2025 — Jul 2026</span>
+            </div>
+            <p>Reduced MTTR by 30% through proactive monitoring and RCA. Led L1–L4 incident management as the bridge between support, engineering and vendors. Built Metabase dashboards for ops and leadership.</p>
+          </div>
+        </div>
+
+        <div class="tl-role">
+          <div class="tl-dot"></div>
+          <div class="tl-role-content">
+            <div class="tl-role-head">
+              <h4>Product Support Engineer, Intern</h4>
+              <span>Jan 2025 — Jul 2025</span>
+            </div>
+            <p>Real-time troubleshooting for production logistics services. Tested REST APIs in Postman, monitored microservice logs, validated payment settlement flows.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Celebal -->
+    <div class="tl-company">
+      <div class="tl-company-head">
+        <img src="assets/logos/celebal-icon.png" alt="Celebal Technologies" class="tl-logo">
+        <div>
+          <h3>Celebal Technologies</h3>
+          <p class="tl-info">Data Science · Jaipur, India</p>
+          <p class="tl-tenure">Jun — Aug 2024 · 3 mos</p>
+        </div>
+      </div>
+      <div class="tl-roles">
+        <div class="tl-role">
+          <div class="tl-dot"></div>
+          <div class="tl-role-content">
+            <div class="tl-role-head">
+              <h4>Data Science Intern</h4>
+              <span>Jun — Aug 2024</span>
+            </div>
+            <p>Built supervised and unsupervised ML models in Python (Pandas, NumPy, Scikit-learn, TensorFlow) with EDA, feature engineering and automated data pipelines.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec">
+  <div class="sec-label">Projects — What I've built at Blitz</div>
+  <div class="proj-grid">
+
+    <div class="proj">
+      <h4>Kaptaan — AI Rider Hiring Agent</h4>
+      <p>Conversational AI agent on Meta (WhatsApp) via Fyno that hires riders through automated pincode-serviceability checks, template-driven conversations and quick-reply flows.</p>
+      <div class="proj-stack"><span>AWS Lambda</span><span>Fyno</span><span>Meta</span><span>AI Agent</span><span>Python</span></div>
+    </div>
+
+    <div class="proj">
+      <h4>Kaptaan Leads — MCP Server</h4>
+      <p>Built an MCP server for lead management — claim leads, run pre-send checks, log each contact, set outcomes, and release uncalled leads programmatically.</p>
+      <div class="proj-stack"><span>MCP</span><span>Python</span><span>REST APIs</span><span>AI Tooling</span></div>
+    </div>
+
+    <div class="proj">
+      <h4>Rider Retention &amp; Telecaller Platform</h4>
+      <p>Full-stack platform (React + TypeScript, Python APIs, CircleCI) for telecallers to call inactive riders. Automated 2.9K tickets from AI call reports. 32% of riders returned.</p>
+      <div class="proj-stack"><span>React</span><span>TypeScript</span><span>Python</span><span>CircleCI</span></div>
+    </div>
+
+    <div class="proj">
+      <h4>Fraud Verification — Pincode Verifier &amp; 0fake</h4>
+      <p>Serverless Lambda auto-verified 159K+ failed-delivery requests, flagging ~7% as fake. Event-driven routing to Futwork — 99.9% resolved within 10 min.</p>
+      <div class="proj-stack"><span>AWS Lambda</span><span>SQS</span><span>Python</span></div>
+    </div>
+
+    <div class="proj">
+      <h4>Roster-Based Call Masking</h4>
+      <p>Plivo number masking with sessions created against the live agent roster. Configurable expiry, mid-call extension, and automatic session cleanup.</p>
+      <div class="proj-stack"><span>Plivo</span><span>Python</span><span>REST APIs</span></div>
+    </div>
+
+    <div class="proj">
+      <h4>UCC Document Automation</h4>
+      <p>Airflow pipeline generating UCC PDFs and delivering to Plivo via API — replaced manual uploads with retries, failure alerting and run-level monitoring.</p>
+      <div class="proj-stack"><span>Airflow</span><span>Plivo</span><span>Python</span><span>AWS S3</span></div>
+    </div>
+
+    <div class="proj">
+      <h4>Futwork CX Integration</h4>
+      <p>SQS-triggered Lambda pipeline pushing leads with shipment context to Futwork and returning dispositions and recordings. ~2.5K leads/cycle at 73% connectivity.</p>
+      <div class="proj-stack"><span>AWS SQS</span><span>Lambda</span><span>Futwork</span></div>
+    </div>
+
+    <div class="proj">
+      <h4>Rider Analytics &amp; Leads Pipeline</h4>
+      <p>Spring Boot APIs for real-time 30-day rider activity. Replaced Google Sheet workflows with lead tables on Lambda, SQS, S3 and Airflow — 35% less manual effort.</p>
+      <div class="proj-stack"><span>Spring Boot</span><span>Java</span><span>PostgreSQL</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="sec">
+  <div class="sec-label">Skills</div>
+  <div class="skills-grid">
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" class="skill-icon">
+      <span>Python</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" class="skill-icon">
+      <span>Java</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript" class="skill-icon">
+      <span>TypeScript</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" class="skill-icon">
+      <span>React</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg" alt="AWS" class="skill-icon">
+      <span>AWS</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apacheairflow/apacheairflow-original.svg" alt="Apache Airflow" class="skill-icon">
+      <span>Airflow</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="Spring Boot" class="skill-icon">
+      <span>Spring Boot</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="skill-icon">
+      <span>PostgreSQL</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" class="skill-icon">
+      <span>Git</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub" class="skill-icon invert">
+      <span>GitHub</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="Postman" class="skill-icon">
+      <span>Postman</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/slack/slack-original.svg" alt="Slack" class="skill-icon">
+      <span>Slack</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/circleci/circleci-plain.svg" alt="CircleCI" class="skill-icon invert">
+      <span>CircleCI</span>
+    </div>
+    <div class="skill-item">
+      <img src="assets/logos/fyno.png" alt="Fyno" class="skill-icon">
+      <span>Fyno</span>
+    </div>
+    <div class="skill-item">
+      <img src="assets/logos/plivo.svg" alt="Plivo" class="skill-icon invert">
+      <span>Plivo</span>
+    </div>
+    <div class="skill-item">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqldeveloper/sqldeveloper-original.svg" alt="SQL" class="skill-icon">
+      <span>SQL</span>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="sec">
+  <div class="sec-label">Education &amp; Certifications</div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <img src="assets/logos/manipal-emblem.png" alt="Manipal University Jaipur" class="edu-logo">
+      <div>
+        <h4>Master of Computer Applications</h4>
+        <p>Manipal University Jaipur</p>
+        <span>2023 — 2025</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <img src="assets/logos/amity.png" alt="Amity University Kolkata" class="edu-logo">
+      <div>
+        <h4>Bachelor of Computer Applications</h4>
+        <p>Amity University Kolkata</p>
+        <span>2020 — 2023</span>
+      </div>
+    </div>
+  </div>
+  <div class="certs">
+    <span>Python for Data Science — IIT Madras '24</span>
+    <span>PCAP — Cisco '24</span>
+    <span>Java Programming — Duke '24</span>
+    <span>ML with Python — IBM '21</span>
+    <span>IBM Cloud Essentials '21</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec contact-sec">
+  <div class="sec-label">Contact</div>
+  <h2>Get in touch</h2>
+  <div class="contact-row">
+    <a href="mailto:sanketchoudhary2002@gmail.com">sanketchoudhary2002@gmail.com</a>
+    <a href="tel:+916299510876">+91 62995 10876</a>
+  </div>
+  <div class="contact-btns">
+    <a href="assets/SANKET_CHOUDHARY_CV.pdf" download class="btn-fill">Download CV</a>
+    <a href="https://github.com/SANKETKISHU" target="_blank" rel="noopener" class="btn-outline">GitHub</a>
+    <a href="https://www.linkedin.com/in/sanket-choudhary-2030a819b/" target="_blank" rel="noopener" class="btn-outline">LinkedIn</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">© <span id="yr"></span> Sanket Choudhary</footer>
+<script src="main.js"></script>
+</body>
+</html>
