@@ -32,90 +32,85 @@
 
 <main>
 
-<!-- HERO — big centered photo, name below -->
+<!-- HERO — 3-column: graphs | profile | terminal -->
 <section class="hero" id="home">
-  <div class="hero-photo">
-    <div class="photo-glow" id="photoGlow"></div>
-    <img src="assets/profile.png" alt="Sanket Choudhary" width="675" height="900">
-  </div>
-  <h1>Sanket Choudhary</h1>
-  <p class="hero-title"><span id="typed"></span><span class="caret">|</span></p>
-  <p class="hero-loc">Bengaluru, India</p>
-  <p class="hero-desc">I build the automation layer behind logistics — Airflow pipelines, serverless AWS services, fraud verification, and rider communication via Meta at scale.</p>
-  <div class="hero-actions">
-    <a href="assets/SANKET_CHOUDHARY_CV.pdf" download class="btn-fill">Download CV</a>
-    <a href="#contact" class="btn-outline">Contact me</a>
-  </div>
-  <div class="hero-links">
-    <a href="https://github.com/SANKETKISHU" target="_blank" rel="noopener">GitHub ↗</a>
-    <a href="https://www.linkedin.com/in/sanket-choudhary-2030a819b/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a href="mailto:sanketchoudhary2002@gmail.com">Email ↗</a>
-  </div>
-</section>
 
-<!-- TERMINAL -->
-<section class="terminal-sec">
-  <div class="terminal">
-    <div class="terminal-bar">
-      <span class="terminal-dot red"></span>
-      <span class="terminal-dot yellow"></span>
-      <span class="terminal-dot green"></span>
-      <span class="terminal-title">claude — sanket_portfolio</span>
+  <!-- LEFT: animated graphs -->
+  <div class="hero-side hero-left">
+    <div class="graph-card">
+      <div class="graph-label">Requests Verified</div>
+      <svg class="line-chart" viewBox="0 0 200 80" fill="none">
+        <polyline class="chart-line" points="0,70 25,62 50,55 75,48 100,30 125,35 150,18 175,12 200,6" stroke="#28c840" stroke-width="1.5" fill="none"/>
+        <polyline class="chart-fill" points="0,70 25,62 50,55 75,48 100,30 125,35 150,18 175,12 200,6 200,80 0,80" fill="url(#gGreen)" opacity=".3"/>
+        <defs><linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28c840"/><stop offset="1" stop-color="#28c840" stop-opacity="0"/></linearGradient></defs>
+      </svg>
     </div>
-    <div class="terminal-body" id="termBody">
-      <div class="term-line prompt">
-        <span class="term-prompt">$</span>
-        <span class="term-cmd" data-text="claude --analyze sanket.portfolio"></span>
+    <div class="graph-card">
+      <div class="graph-label">Systems Deployed</div>
+      <div class="bar-chart">
+        <div class="bar" style="--h:40%"><span>Q1</span></div>
+        <div class="bar" style="--h:60%"><span>Q2</span></div>
+        <div class="bar" style="--h:45%"><span>Q3</span></div>
+        <div class="bar" style="--h:80%"><span>Q4</span></div>
+        <div class="bar" style="--h:95%"><span>Q5</span></div>
       </div>
-      <div class="term-line output hidden">
-        <span class="term-muted">⠋ Scanning work history...</span>
-      </div>
-      <div class="term-line output hidden">
-        <span class="term-success">✓</span> <span>159K+ requests auto-verified via Lambda</span>
-      </div>
-      <div class="term-line output hidden">
-        <span class="term-success">✓</span> <span>32% inactive riders brought back</span>
-      </div>
-      <div class="term-line output hidden">
-        <span class="term-success">✓</span> <span>8 production systems shipped</span>
-      </div>
-      <div class="term-line output hidden">
-        <span class="term-success">✓</span> <span>MTTR reduced by 30%</span>
-      </div>
-      <div class="term-line blank hidden">&nbsp;</div>
-      <div class="term-line prompt hidden">
-        <span class="term-prompt">$</span>
-        <span class="term-cmd" data-text="claude --stack"></span>
-      </div>
-      <div class="term-line output hidden">
-        <span class="term-muted">⠋ Loading tech stack...</span>
-      </div>
-      <div class="term-line output hidden">
-        <span class="term-info">│</span> Python · Java · TypeScript · React
-      </div>
-      <div class="term-line output hidden">
-        <span class="term-info">│</span> AWS Lambda · SQS · S3 · CloudWatch
-      </div>
-      <div class="term-line output hidden">
-        <span class="term-info">│</span> Airflow · Spring Boot · PostgreSQL
-      </div>
-      <div class="term-line output hidden">
-        <span class="term-info">│</span> Fyno · Plivo · Meta · MCP Server
-      </div>
-      <div class="term-line blank hidden">&nbsp;</div>
-      <div class="term-line prompt hidden">
-        <span class="term-prompt">$</span>
-        <span class="term-cmd" data-text="claude --status"></span>
-      </div>
-      <div class="term-line output hidden">
-        <span class="term-success">✓</span> <span class="term-bold">All systems operational. Ready to collaborate.</span>
-      </div>
-      <div class="term-line cursor hidden">
-        <span class="term-prompt">$</span>
-        <span class="term-cursor">█</span>
+    </div>
+    <div class="graph-card">
+      <div class="graph-label">MTTR Trend</div>
+      <svg class="line-chart" viewBox="0 0 200 80" fill="none">
+        <polyline class="chart-line" points="0,15 30,20 60,35 90,28 120,42 150,50 180,60 200,68" stroke="#fff" stroke-width="1.5" fill="none" stroke-dasharray="3,3" opacity=".3"/>
+        <polyline class="chart-line" points="0,15 30,25 60,30 90,38 120,50 150,58 180,65 200,72" stroke="#28c840" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- CENTER: profile -->
+  <div class="hero-center">
+    <div class="hero-photo">
+      <div class="photo-glow" id="photoGlow"></div>
+      <img src="assets/profile.png" alt="Sanket Choudhary" width="675" height="900">
+    </div>
+    <h1>Sanket Choudhary</h1>
+    <p class="hero-title"><span id="typed"></span><span class="caret">|</span></p>
+    <p class="hero-loc">Bengaluru, India</p>
+    <p class="hero-desc">I build the automation layer behind logistics — Airflow pipelines, serverless AWS services, fraud verification, and rider communication via Meta at scale.</p>
+    <div class="hero-actions">
+      <a href="assets/SANKET_CHOUDHARY_CV.pdf" download class="btn-fill">Download CV</a>
+      <a href="#contact" class="btn-outline">Contact me</a>
+    </div>
+    <div class="hero-links">
+      <a href="https://github.com/SANKETKISHU" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/sanket-choudhary-2030a819b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:sanketchoudhary2002@gmail.com">Email ↗</a>
+    </div>
+  </div>
+
+  <!-- RIGHT: terminal -->
+  <div class="hero-side hero-right">
+    <div class="terminal">
+      <div class="terminal-bar"><span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span><img src="assets/logos/claude-bot.svg" alt="Claude" class="claude-icon"><span class="terminal-title">claude agent</span></div>
+      <div class="terminal-body" id="termBody">
+        <div class="term-line prompt"><span class="term-prompt">$</span><span class="term-cmd" data-text="claude --analyze sanket.portfolio"></span></div>
+        <div class="term-line output hidden"><span class="term-muted">⠋ Scanning work history...</span></div>
+        <div class="term-line output hidden"><span class="term-success">✓</span> <span>159K+ requests auto-verified</span></div>
+        <div class="term-line output hidden"><span class="term-success">✓</span> <span>32% riders brought back</span></div>
+        <div class="term-line output hidden"><span class="term-success">✓</span> <span>8 systems shipped</span></div>
+        <div class="term-line output hidden"><span class="term-success">✓</span> <span>MTTR reduced 30%</span></div>
+        <div class="term-line blank hidden">&nbsp;</div>
+        <div class="term-line prompt hidden"><span class="term-prompt">$</span><span class="term-cmd" data-text="claude --stack"></span></div>
+        <div class="term-line output hidden"><span class="term-muted">⠋ Loading tech stack...</span></div>
+        <div class="term-line output hidden"><span class="term-info">│</span> Python · Java · TypeScript</div>
+        <div class="term-line output hidden"><span class="term-info">│</span> AWS · Airflow · SQS</div>
+        <div class="term-line output hidden"><span class="term-info">│</span> Spring Boot · PostgreSQL</div>
+        <div class="term-line output hidden"><span class="term-info">│</span> Fyno · Plivo · Meta · MCP</div>
+        <div class="term-line blank hidden">&nbsp;</div>
+        <div class="term-line prompt hidden"><span class="term-prompt">$</span><span class="term-cmd" data-text="claude --status"></span></div>
+        <div class="term-line output hidden"><span class="term-success">✓</span> <span class="term-bold">Ready to collaborate.</span></div>
+        <div class="term-line cursor hidden"><span class="term-prompt">$</span><span class="term-cursor">█</span></div>
       </div>
     </div>
   </div>
+
 </section>
 
 <!-- ABOUT + NUMBERS -->

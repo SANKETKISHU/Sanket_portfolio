@@ -39,7 +39,7 @@
 
   // Scroll reveal
   const revealTargets = $$(
-    '.sec > *, .hero > *, .num, .skill-item, .edu-card, .tl-company, .proj, .certs, .terminal'
+    '.sec > *, .hero-center > *, .num, .skill-item, .edu-card, .tl-company, .proj, .certs, .graph-card, .terminal'
   );
   revealTargets.forEach(el => el.classList.add('reveal'));
 
@@ -83,14 +83,7 @@
   if (termBody) {
     const lines = [...termBody.children];
     let idx = 0;
-    const termIO = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        termIO.unobserve(e.target);
-        runTerminal();
-      });
-    }, { threshold: 0.3 });
-    termIO.observe(termBody.closest('.terminal'));
+    setTimeout(runTerminal, 1800);
 
     function runTerminal() {
       if (idx >= lines.length) return;
