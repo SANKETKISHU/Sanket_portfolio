@@ -21,10 +21,10 @@
 
   // Typing
   const roles = [
-    'Operation Automation Engineer',
-    'Backend Engineer — Python · Java',
-    'AWS · Airflow · Serverless',
-    'Building AI-powered automation',
+    'AWS · Lambda · SQS · Airflow',
+    'Python · Java Spring Boot',
+    'AI agents & MCP servers',
+    'Event-driven automation',
   ];
   const typed = $('#typed');
   let ri = 0, ci = 0, deleting = false;
@@ -88,13 +88,33 @@
     },
     hiring: {
       n: {
-        cand: [0, 0, 'Candidate', 'Meta (WhatsApp)'],
+        cand: [0, 0, 'Candidate', 'Meta'],
         msg:  [1, 0, 'Messaging Layer', 'Fyno'],
         ai:   [2, 0, 'AI Hiring Agent', 'AWS Lambda', 1],
         svc:  [3, 0, 'Serviceability', 'pincode check'],
         onb:  [3, 1, 'Onboarding', 'handoff'],
       },
       e: [['cand','msg'], ['msg','ai'], ['ai','svc'], ['svc','onb']],
+    },
+    airflow: {
+      n: {
+        dag:   [0, 0, 'Scheduled DAG', 'Apache Airflow'],
+        gen:   [1, 0, 'PDF Generator', 'UCC documents'],
+        send:  [2, 0, 'API Delivery', 'Plivo', 1],
+        ok:    [3, 0, 'Run Monitoring', 'per-run status'],
+        retry: [2, 1, 'Retry & Alert', 'on failure'],
+      },
+      e: [['dag','gen'], ['gen','send'], ['send','ok'], ['send','retry']],
+    },
+    futwork: {
+      n: {
+        evt: [0, 0, 'Lead Event', 'shipment context'],
+        q:   [1, 0, 'Event Queue', 'AWS SQS'],
+        fn:  [2, 0, 'Sync Lambda', 'batched consumer', 1],
+        fw:  [3, 0, 'Calling Partner', 'Futwork'],
+        rep: [3, 1, 'Reporting', 'call outcomes'],
+      },
+      e: [['evt','q'], ['q','fn'], ['fn','fw'], ['fw','rep']],
     },
   };
 
@@ -222,7 +242,7 @@
 
   // Scroll reveal
   const revealTargets = $$(
-    '.sec > *, .hero-center > *, .num, .skill-item, .edu-card, .tl-company, .proj, .certs, .graph-card, .terminal, .arch-card'
+    '.sec > *, .hero-center > *, .achv, .skill-row, .case, .more, .decision, .edu-card, .tl-company, .certs, .graph-card, .terminal, .arch-card'
   );
   revealTargets.forEach(el => el.classList.add('reveal'));
 

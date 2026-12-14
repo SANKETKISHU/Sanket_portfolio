@@ -24,10 +24,10 @@
   <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
   <nav class="nav-links" id="navLinks">
     <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#architecture">Architecture</a>
     <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#architecture">Architecture</a>
     <a href="#contact">Contact</a>
   </nav>
   <a class="nav-cv" href="assets/SANKET_CHOUDHARY_CV.pdf" download>Resume ↓</a>
@@ -74,12 +74,12 @@
       <img src="assets/profile.png" alt="Sanket Choudhary" width="675" height="900">
     </div>
     <h1>Sanket Choudhary</h1>
+    <p class="hero-role">Backend &amp; Automation Engineer</p>
     <p class="hero-title"><span id="typed"></span><span class="caret">|</span></p>
-    <p class="hero-loc">Bengaluru, India</p>
-    <p class="hero-desc">I build the automation layer behind logistics — Airflow pipelines, serverless AWS services, fraud verification, and rider communication via Meta at scale.</p>
+    <p class="hero-desc">Building scalable backend systems, cloud automation, AI integrations and event-driven architectures — currently Operation Automation Engineer at Blitz, Bengaluru.</p>
     <div class="hero-actions">
-      <a href="assets/SANKET_CHOUDHARY_CV.pdf" download class="btn-fill">Download CV</a>
-      <a href="#contact" class="btn-outline">Contact me</a>
+      <a href="#projects" class="btn-fill">View Projects</a>
+      <a href="assets/SANKET_CHOUDHARY_CV.pdf" download class="btn-outline">Download Resume ↓</a>
     </div>
     <div class="hero-links">
       <a href="https://github.com/SANKETKISHU" target="_blank" rel="noopener">GitHub ↗</a>
@@ -116,26 +116,163 @@
 
 </section>
 
-<!-- ABOUT + NUMBERS -->
+<!-- ABOUT + KEY ACHIEVEMENTS -->
 <section id="about" class="sec">
-  <div class="about-row">
-    <div class="about-text">
-      <div class="sec-label">About</div>
-      <p>Operation Automation Engineer at <strong>Blitz</strong>, building the systems that keep logistics running without manual intervention — scheduled pipelines in Apache Airflow, event-driven services on AWS, fraud-verification workflows, and communication integrations across voice and Meta (WhatsApp).</p>
-      <p>Before automation, I ran L1–L4 product support, cutting MTTR by 30%. That production-first mindset shapes how I build: observable, retry-safe, and quiet when things work.</p>
-    </div>
-    <div class="numbers">
-      <div class="num"><b data-count="159" data-suffix="K+">0</b><span>requests auto-verified</span></div>
-      <div class="num"><b data-count="32" data-suffix="%">0</b><span>riders brought back</span></div>
-      <div class="num"><b data-count="30" data-suffix="%">0</b><span>MTTR reduction</span></div>
-      <div class="num"><b data-count="35" data-suffix="%">0</b><span>less manual effort</span></div>
-    </div>
+  <div class="sec-label">Key Achievements</div>
+  <div class="achv-grid">
+    <div class="achv"><b data-count="159" data-suffix="K+">159K+</b><span>failed-delivery requests auto-verified</span><em>Fraud verification · AWS Lambda</em></div>
+    <div class="achv"><b data-count="32" data-suffix="%">32%</b><span>inactive riders back on the road</span><em>Rider retention platform</em></div>
+    <div class="achv"><b data-count="30" data-suffix="%">30%</b><span>reduction in MTTR</span><em>Monitoring, triage &amp; RCA</em></div>
+    <div class="achv"><b data-count="35" data-suffix="%">35%</b><span>less manual effort</span><em>Lambda · SQS · S3 · Airflow</em></div>
+  </div>
+  <div class="about-text">
+    <p>Operation Automation Engineer at <strong>Blitz</strong>, building the systems that keep logistics running without manual intervention — scheduled pipelines in Apache Airflow, event-driven services on AWS, fraud-verification workflows, MCP servers for AI agents, and communication integrations across voice and Meta.</p>
+    <p>Before automation, I ran L1–L4 product support, cutting MTTR by 30%. That production-first mindset shapes how I build: observable, retry-safe, and quiet when things work.</p>
   </div>
 </section>
 
+<!-- SKILLS — grouped -->
+<section id="skills" class="sec">
+  <div class="sec-label">Technical Skills</div>
+  <div class="skill-rows">
+    <div class="skill-row"><h4>Backend</h4><div class="pills">
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="">Python</span>
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="">Java</span>
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="">Spring Boot</span>
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="">C</span>
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="">C++</span>
+      <span class="pill"><img src="assets/icons/braces.svg" alt="">REST APIs</span>
+      <span class="pill"><img src="assets/icons/webhook.svg" alt="">Webhooks</span>
+      <span class="pill"><img src="assets/icons/network.svg" alt="">Microservices</span>
+    </div></div>
+    <div class="skill-row"><h4>Cloud &amp; DevOps</h4><div class="pills">
+      <span class="pill"><img src="assets/logos/lambda.svg" alt="">AWS Lambda</span>
+      <span class="pill"><img src="assets/logos/sqs.svg" alt="">SQS</span>
+      <span class="pill"><img src="assets/logos/s3.svg" alt="">S3</span>
+      <span class="pill"><img src="assets/logos/cloudwatch.svg" alt="">CloudWatch</span>
+      <span class="pill"><img src="assets/logos/apigateway.svg" alt="">API Gateway</span>
+      <span class="pill"><img src="assets/logos/iam.svg" alt="">IAM</span>
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="">Docker</span>
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/circleci/circleci-plain.svg" alt="" class="invert">CircleCI</span>
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="">Git</span>
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" class="invert">GitHub</span>
+    </div></div>
+    <div class="skill-row"><h4>Automation</h4><div class="pills">
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apacheairflow/apacheairflow-original.svg" alt="">Apache Airflow</span>
+      <span class="pill"><img src="assets/icons/workflow.svg" alt="">Event-driven pipelines</span>
+      <span class="pill"><img src="assets/icons/zap.svg" alt="">Serverless</span>
+      <span class="pill"><img src="assets/icons/file-cog.svg" alt="">Document automation</span>
+    </div></div>
+    <div class="skill-row"><h4>Data &amp; Observability</h4><div class="pills">
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="">PostgreSQL</span>
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqldeveloper/sqldeveloper-original.svg" alt="">SQL</span>
+      <span class="pill"><img src="assets/logos/metabase.svg" alt="" class="invert">Metabase</span>
+      <span class="pill"><img src="assets/logos/ctrlb.png" alt="">CtrlB</span>
+      <span class="pill"><img src="assets/icons/siren.svg" alt="">Incident management (L1–L4)</span>
+      <span class="pill"><img src="assets/icons/search-code.svg" alt="">RCA</span>
+    </div></div>
+    <div class="skill-row"><h4>AI &amp; Agents</h4><div class="pills">
+      <span class="pill"><img src="assets/logos/claude-bot.svg" alt="">MCP servers</span>
+      <span class="pill"><img src="assets/icons/wrench.svg" alt="">Agent tool design</span>
+      <span class="pill"><img src="assets/icons/message-square-text.svg" alt="">Conversational agents</span>
+      <span class="pill"><img src="assets/icons/phone-call.svg" alt="">AI call-report automation</span>
+    </div></div>
+    <div class="skill-row"><h4>Frontend</h4><div class="pills">
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="">React</span>
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="">TypeScript</span>
+    </div></div>
+    <div class="skill-row"><h4>Integrations &amp; Tools</h4><div class="pills">
+      <span class="pill"><img src="assets/logos/fyno.png" alt="">Fyno</span>
+      <span class="pill"><img src="assets/logos/plivo.svg" alt="">Plivo</span>
+      <span class="pill"><img src="assets/logos/futwork.png" alt="">Futwork</span>
+      <span class="pill"><img src="assets/logos/meta.svg" alt="">Meta</span>
+      <span class="pill"><img src="assets/logos/razorpay.svg" alt="">Razorpay</span>
+      <span class="pill"><img src="assets/logos/hyperverge.png" alt="" class="invert">HyperVerge</span>
+      <span class="pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="">Postman</span>
+    </div></div>
+  </div>
+</section>
+
+<!-- PROJECTS — case studies -->
+<section id="projects" class="sec">
+  <div class="sec-label">Featured Projects — built at Blitz</div>
+  <div class="cases">
+
+    <article class="case">
+      <header class="case-head"><span class="case-no">01</span><div><h3>Fraud Verification System</h3><p class="case-sub">Pincode Verifier · 0fake Balancer</p></div></header>
+      <div class="case-impact">
+        <div><b>159K+</b><span>requests auto-verified</span></div>
+        <div><b>~7%</b><span>flagged as fake</span></div>
+        <div><b>99.9%+</b><span>resolved within 10 min</span></div>
+      </div>
+      <dl class="case-body">
+        <dt>Problem</dt><dd>Failed-delivery claims had to be verified before closing. Checking them by hand didn't scale with volume or catch fake attempts consistently.</dd>
+        <dt>Approach</dt><dd>Event-driven and serverless: requests are queued and verified automatically, and only the suspicious ones go to human CX calling partners.</dd>
+        <dt>Built</dt><dd>A serverless verification Lambda, plus an event-driven service that routes verification leads to Futwork with secure API sync — ~75% resolved within 5 minutes.</dd>
+      </dl>
+      <footer class="case-foot"><div class="proj-stack"><span>AWS Lambda</span><span>SQS</span><span>Python</span><span>Futwork API</span></div><a href="#arch-pincode" class="case-link">Architecture ↓</a></footer>
+    </article>
+
+    <article class="case">
+      <header class="case-head"><span class="case-no">02</span><div><h3>Rider Retention &amp; Telecaller Platform</h3><p class="case-sub">rider_retention_call</p></div></header>
+      <div class="case-impact">
+        <div><b>~32%</b><span>riders back on the road</span></div>
+        <div><b>~4.9K</b><span>calls to ~1K inactive riders</span></div>
+        <div><b>~2.9K</b><span>tickets auto-created</span></div>
+      </div>
+      <dl class="case-body">
+        <dt>Problem</dt><dd>Riders who stopped working had no structured follow-up, and call lists and tickets were put together manually.</dd>
+        <dt>Approach</dt><dd>Split the automated pipeline (find inactive riders, AI calls, ticket creation) from the human workflow (a telecaller app), and track both on one dashboard.</dd>
+        <dt>Built</dt><dd>A full-stack telecaller platform (React + TypeScript, Python REST APIs, CircleCI), automated ticketing from data-warehouse call lists and AI call reports, and a node-wise Metabase dashboard (~56% reach).</dd>
+      </dl>
+      <footer class="case-foot"><div class="proj-stack"><span>React</span><span>TypeScript</span><span>Python</span><span>CircleCI</span><span>Metabase</span></div><a href="#arch-retention" class="case-link">Architecture ↓</a></footer>
+    </article>
+
+    <article class="case">
+      <header class="case-head"><span class="case-no">03</span><div><h3>Kaptaan — AI Hiring Agent &amp; Leads MCP Server</h3><p class="case-sub">kaptaan_leads · Kaptaan hiring agent</p></div></header>
+      <div class="case-impact">
+        <div><b>MCP</b><span>lead operations as agent tools</span></div>
+        <div><b>Pre-send</b><span>check before every contact</span></div>
+        <div><b>Meta</b><span>conversational hiring flow</span></div>
+      </div>
+      <dl class="case-body">
+        <dt>Problem</dt><dd>Rider hiring and activation outreach was manual and hard to scale across pincodes and cities.</dd>
+        <dt>Approach</dt><dd>A conversational agent on Meta for candidates, and an MCP server so AI agents can work the lead queue safely, with a check before any message goes out.</dd>
+        <dt>Built</dt><dd>A Meta hiring agent via Fyno (templates, events, workflow) backed by a pincode-serviceability Lambda, and an MCP server for lead claiming, pre-send checks, touch logging, outcome updates, claim release, opt-outs and scoped access keys.</dd>
+      </dl>
+      <footer class="case-foot"><div class="proj-stack"><span>MCP</span><span>Python</span><span>AWS Lambda</span><span>Fyno</span><span>Meta</span></div><a href="#arch-leads" class="case-link">Architecture ↓</a></footer>
+    </article>
+
+    <article class="case">
+      <header class="case-head"><span class="case-no">04</span><div><h3>AWS + Airflow Automation</h3><p class="case-sub">UCC documents · Futwork CX sync · Leads pipeline</p></div></header>
+      <div class="case-impact">
+        <div><b>~35%</b><span>less manual effort</span></div>
+        <div><b>~2.5K</b><span>leads per cycle</span></div>
+        <div><b>~73%</b><span>call connectivity</span></div>
+      </div>
+      <dl class="case-body">
+        <dt>Problem</dt><dd>Recurring operations work — document uploads, lead hand-offs to calling partners, sheet-based lead tracking — depended on manual steps and spreadsheets.</dd>
+        <dt>Approach</dt><dd>Scheduled work in Airflow, event-driven hand-offs on SQS + Lambda, with retries, failure alerting and run-level monitoring built in from the start.</dd>
+        <dt>Built</dt><dd>An Airflow pipeline that generates UCC PDFs and delivers them to Plivo by API; an SQS-triggered Lambda that pushes leads with shipment context to Futwork and syncs dispositions and recordings back; lead tables replacing a Google Sheet workflow.</dd>
+      </dl>
+      <footer class="case-foot"><div class="proj-stack"><span>Apache Airflow</span><span>AWS Lambda</span><span>SQS</span><span>S3</span><span>Plivo</span><span>PostgreSQL</span></div><a href="#arch-airflow" class="case-link">Architecture ↓</a></footer>
+    </article>
+
+  </div>
+
+  <div class="sec-label more-label">More projects</div>
+  <div class="more-grid">
+    <div class="more"><h4>Roster-Based Call Masking</h4><p>Plivo number masking with sessions created against the live agent roster, configurable expiry and mid-call extension.</p><div class="proj-stack"><span>Plivo</span><span>Python</span></div></div>
+    <div class="more"><h4>Rider Analytics APIs</h4><p>Java Spring Boot APIs for real-time 30-day rider activity and rider overviews.</p><div class="proj-stack"><span>Spring Boot</span><span>Java</span><span>PostgreSQL</span></div></div>
+    <div class="more"><h4>Meta Journeys &amp; Billing</h4><p>Quick-reply flows on Fyno returning structured JSON to webhooks; automated daily and month-end messaging-cost reporting.</p><div class="proj-stack"><span>Fyno</span><span>Webhooks</span><span>PostgreSQL</span></div></div>
+  </div>
+</section>
+
+
 <!-- EXPERIENCE — LinkedIn-style timeline -->
 <section id="experience" class="sec">
-  <div class="sec-label">Experience</div>
+  <div class="sec-label">Professional Experience</div>
+  <div class="progress-path"><span>Intern</span><i></i><span>Lead, Product Support</span><i></i><span>Operation Automation Engineer</span><em>in 19 months at Blitz</em></div>
 
   <div class="timeline">
     <!-- Blitz -->
@@ -157,7 +294,7 @@
               <h4>Operation Automation Engineer</h4>
               <span>Aug 2026 — Present</span>
             </div>
-            <p>Built serverless fraud-verification systems (Lambda) that auto-verified 159K+ failed-delivery requests, flagging ~7% as fake. Designed a full-stack rider retention platform (React, TypeScript, Python) that brought 32% of inactive riders back. Architected Airflow pipelines for document automation, built AWS event-driven integrations for CX calling platforms, and own Meta (WhatsApp) communication journeys via Fyno — cutting manual effort by ~35%.</p>
+            <p>Built serverless fraud-verification systems (Lambda) that auto-verified 159K+ failed-delivery requests, flagging ~7% as fake. Designed a full-stack rider retention platform (React, TypeScript, Python) that brought 32% of inactive riders back. Architected Airflow pipelines for document automation, built AWS event-driven integrations for CX calling platforms, and own Meta communication journeys via Fyno — cutting manual effort by ~35%.</p>
           </div>
         </div>
 
@@ -211,188 +348,60 @@
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects" class="sec">
-  <div class="sec-label">Projects — What I've built at Blitz</div>
-  <div class="proj-grid">
-
-    <div class="proj">
-      <h4>Kaptaan — AI Rider Hiring Agent</h4>
-      <p>Conversational AI agent on Meta (WhatsApp) via Fyno that hires riders through automated pincode-serviceability checks, template-driven conversations and quick-reply flows.</p>
-      <div class="proj-stack"><span>AWS Lambda</span><span>Fyno</span><span>Meta</span><span>AI Agent</span><span>Python</span></div>
-    </div>
-
-    <div class="proj">
-      <h4>Kaptaan Leads — MCP Server</h4>
-      <p>Built an MCP server for lead management — claim leads, run pre-send checks, log each contact, set outcomes, and release uncalled leads programmatically.</p>
-      <div class="proj-stack"><span>MCP</span><span>Python</span><span>REST APIs</span><span>AI Tooling</span></div>
-    </div>
-
-    <div class="proj">
-      <h4>Rider Retention &amp; Telecaller Platform</h4>
-      <p>Full-stack platform (React + TypeScript, Python APIs, CircleCI) for telecallers to call inactive riders. Automated 2.9K tickets from AI call reports. 32% of riders returned.</p>
-      <div class="proj-stack"><span>React</span><span>TypeScript</span><span>Python</span><span>CircleCI</span></div>
-    </div>
-
-    <div class="proj">
-      <h4>Fraud Verification — Pincode Verifier &amp; 0fake</h4>
-      <p>Serverless Lambda auto-verified 159K+ failed-delivery requests, flagging ~7% as fake. Event-driven routing to Futwork — 99.9% resolved within 10 min.</p>
-      <div class="proj-stack"><span>AWS Lambda</span><span>SQS</span><span>Python</span></div>
-    </div>
-
-    <div class="proj">
-      <h4>Roster-Based Call Masking</h4>
-      <p>Plivo number masking with sessions created against the live agent roster. Configurable expiry, mid-call extension, and automatic session cleanup.</p>
-      <div class="proj-stack"><span>Plivo</span><span>Python</span><span>REST APIs</span></div>
-    </div>
-
-    <div class="proj">
-      <h4>UCC Document Automation</h4>
-      <p>Airflow pipeline generating UCC PDFs and delivering to Plivo via API — replaced manual uploads with retries, failure alerting and run-level monitoring.</p>
-      <div class="proj-stack"><span>Airflow</span><span>Plivo</span><span>Python</span><span>AWS S3</span></div>
-    </div>
-
-    <div class="proj">
-      <h4>Futwork CX Integration</h4>
-      <p>SQS-triggered Lambda pipeline pushing leads with shipment context to Futwork and returning dispositions and recordings. ~2.5K leads/cycle at 73% connectivity.</p>
-      <div class="proj-stack"><span>AWS SQS</span><span>Lambda</span><span>Futwork</span></div>
-    </div>
-
-    <div class="proj">
-      <h4>Rider Analytics &amp; Leads Pipeline</h4>
-      <p>Spring Boot APIs for real-time 30-day rider activity. Replaced Google Sheet workflows with lead tables on Lambda, SQS, S3 and Airflow — 35% less manual effort.</p>
-      <div class="proj-stack"><span>Spring Boot</span><span>Java</span><span>PostgreSQL</span></div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ARCHITECTURE — high-level system diagrams (conceptual, no production logic) -->
+<!-- ARCHITECTURE + ENGINEERING DECISIONS (conceptual, no production logic) -->
 <section id="architecture" class="sec">
   <div class="sec-label">System Architecture — high-level views</div>
   <p class="arch-note">Conceptual flow diagrams. Internal logic, data models and code are not shown.</p>
 
   <div class="arch-grid">
-
-    <div class="arch-card">
-      <h4>Kaptaan Leads — MCP Service</h4>
-      <div class="arch-svg-wrap" data-diagram="leads"></div>
-      <p class="arch-desc">An MCP server exposes lead operations as tools AI agents can call — claim, pre-send check, contact logging, outcome updates and release — with a guardrail step before any outreach.</p>
-    </div>
-
-    <div class="arch-card">
-      <h4>Telecaller &amp; Rider Retention</h4>
-      <div class="arch-svg-wrap" data-diagram="retention"></div>
-      <p class="arch-desc">Inactive riders are picked up on a schedule, reached by an AI call bot, and the call reports become tickets that land in the telecaller app for human follow-up.</p>
-    </div>
-
-    <div class="arch-card">
+    <div class="arch-card" id="arch-pincode">
       <h4>Pincode Verifier &amp; 0fake Balancer</h4>
       <div class="arch-svg-wrap" data-diagram="pincode"></div>
       <p class="arch-desc">Failed-delivery requests are queued and verified serverlessly. Genuine ones close automatically; suspicious ones are balanced across CX calling partners for confirmation.</p>
     </div>
-
-    <div class="arch-card">
+    <div class="arch-card" id="arch-retention">
+      <h4>Telecaller &amp; Rider Retention</h4>
+      <div class="arch-svg-wrap" data-diagram="retention"></div>
+      <p class="arch-desc">Inactive riders are picked up on a schedule, reached by an AI call bot, and the call reports become tickets that land in the telecaller app for human follow-up.</p>
+    </div>
+    <div class="arch-card" id="arch-leads">
+      <h4>Kaptaan Leads — MCP Service</h4>
+      <div class="arch-svg-wrap" data-diagram="leads"></div>
+      <p class="arch-desc">An MCP server exposes lead operations as tools AI agents can call — claim, pre-send check, contact logging, outcome updates and release — with a guardrail step before any outreach.</p>
+    </div>
+    <div class="arch-card" id="arch-hiring">
+      <h4>Kaptaan — AI Hiring Agent</h4>
+      <div class="arch-svg-wrap" data-diagram="hiring"></div>
+      <p class="arch-desc">A conversational agent on Meta runs serviceability checks and quick-reply flows before handing candidates to onboarding.</p>
+    </div>
+    <div class="arch-card" id="arch-airflow">
+      <h4>Airflow Document Automation</h4>
+      <div class="arch-svg-wrap" data-diagram="airflow"></div>
+      <p class="arch-desc">A scheduled DAG generates documents and delivers them by API. Transient failures retry; real failures alert, and every run is tracked.</p>
+    </div>
+    <div class="arch-card" id="arch-futwork">
+      <h4>Event-Driven CX Sync</h4>
+      <div class="arch-svg-wrap" data-diagram="futwork"></div>
+      <p class="arch-desc">Lead events queue in SQS and a Lambda consumer pushes them to the calling partner in batches; call outcomes and recordings flow back to reporting.</p>
+    </div>
+    <div class="arch-card" id="arch-masking">
       <h4>Roster-Based Call Masking</h4>
       <div class="arch-svg-wrap" data-diagram="masking"></div>
       <p class="arch-desc">Masked-number sessions are created against the live agent roster, can be extended mid-call, and are cleaned up automatically when they expire.</p>
     </div>
+  </div>
 
-    <div class="arch-card">
-      <h4>Kaptaan — AI Hiring Agent</h4>
-      <div class="arch-svg-wrap" data-diagram="hiring"></div>
-      <p class="arch-desc">A conversational agent on Meta (WhatsApp) runs serviceability checks and quick-reply flows before handing candidates to onboarding.</p>
-    </div>
-
+  <div class="sec-label more-label">Engineering decisions</div>
+  <div class="decisions">
+    <div class="decision"><h4>Queues between services</h4><p>SQS sits between producers and consumers, so traffic spikes wait in the queue instead of failing, and each consumer's batch size can be tuned on its own.</p></div>
+    <div class="decision"><h4>Serverless for event-driven work</h4><p>Per-request jobs like verification and lead sync run on Lambda: nothing to keep running, and capacity follows volume.</p></div>
+    <div class="decision"><h4>Airflow for scheduled pipelines</h4><p>Recurring batch work gets retries, task dependencies and a run history, instead of loose cron scripts.</p></div>
+    <div class="decision"><h4>Observable by default</h4><p>Retries for transient errors, alerts for real ones. CloudWatch alarm automation and Lambda alerting improved alert response by 40%; Metabase tracks outcomes.</p></div>
+    <div class="decision"><h4>Guardrails before side effects</h4><p>Nothing customer-facing goes out unchecked — for example, a live pre-send check before every outreach in Kaptaan Leads.</p></div>
+    <div class="decision"><h4>Least-privilege access</h4><p>Scoped IAM for each function, scoped access keys for agents, and secure API sync with external partners.</p></div>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills" class="sec">
-  <div class="sec-label">Skills</div>
-  <div class="skills-grid">
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" class="skill-icon">
-      <span>Python</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" class="skill-icon">
-      <span>Java</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C" class="skill-icon">
-      <span>C</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++" class="skill-icon">
-      <span>C++</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript" class="skill-icon">
-      <span>TypeScript</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" class="skill-icon">
-      <span>React</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg" alt="AWS" class="skill-icon">
-      <span>AWS</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apacheairflow/apacheairflow-original.svg" alt="Apache Airflow" class="skill-icon">
-      <span>Airflow</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker" class="skill-icon">
-      <span>Docker</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="Spring Boot" class="skill-icon">
-      <span>Spring Boot</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="skill-icon">
-      <span>PostgreSQL</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" class="skill-icon">
-      <span>Git</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub" class="skill-icon invert">
-      <span>GitHub</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="Postman" class="skill-icon">
-      <span>Postman</span>
-    </div>
-    <div class="skill-item">
-      <img src="assets/logos/ctrlb.png" alt="CtrlB" class="skill-icon">
-      <span>CtrlB</span>
-    </div>
-    <div class="skill-item">
-      <img src="assets/logos/metabase.svg" alt="Metabase" class="skill-icon invert">
-      <span>Metabase</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/circleci/circleci-plain.svg" alt="CircleCI" class="skill-icon invert">
-      <span>CircleCI</span>
-    </div>
-    <div class="skill-item">
-      <img src="assets/logos/fyno.png" alt="Fyno" class="skill-icon">
-      <span>Fyno</span>
-    </div>
-    <div class="skill-item">
-      <img src="assets/logos/plivo.svg" alt="Plivo" class="skill-icon invert">
-      <span>Plivo</span>
-    </div>
-    <div class="skill-item">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqldeveloper/sqldeveloper-original.svg" alt="SQL" class="skill-icon">
-      <span>SQL</span>
-    </div>
-  </div>
-</section>
 
 <!-- EDUCATION -->
 <section id="education" class="sec">
