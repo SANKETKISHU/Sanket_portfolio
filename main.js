@@ -398,7 +398,7 @@
     setInterval(() => {
       if (open || !kishu.classList.contains('on') || document.hidden) return;
       hop();
-      say('Psst — click me for Sanket’s CV.', false, 4000);
+      say("Need Sanket's CV? Click me.", false, 4000);
     }, 45000);
 
     function walk(now) {
