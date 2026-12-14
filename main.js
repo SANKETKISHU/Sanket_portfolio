@@ -290,6 +290,108 @@
     }
   }
 
+  // Kishu — pixel AI guide: greets on arrival, offers CV/contact, then wanders
+  const kishu = $('#kishu');
+  if (kishu) {
+    const bot = kishu.querySelector('.kishu-bot');
+    const art = bot.querySelector('svg');
+    const bubble = kishu.querySelector('.kishu-bubble');
+    const msg = kishu.querySelector('.kishu-msg');
+    const SIZE = 56, EDGE = 14, SPEED = 46;
+    const maxX = () => innerWidth - SIZE - EDGE;
+    let x = maxX() - 10, target = x, pauseUntil = 0, open = false, last = 0;
+    let typer = 0, autoClose = 0, hovering = false, said = 0;
+
+    const place = () => {
+      kishu.style.setProperty('--x', `${x}px`);
+      kishu.classList.toggle('left', x < innerWidth / 2);
+    };
+    const hop = () => { art.classList.remove('hop'); void art.getBoundingClientRect(); art.classList.add('hop'); };
+
+    function say(html, withActions, holdMs = 15000) {
+      const id = ++said;
+      clearInterval(typer); clearTimeout(autoClose);
+      open = true;
+      kishu.classList.remove('walking', 'look-l', 'look-r');
+      bot.style.rotate = '0deg';
+      bubble.classList.remove('with-actions');
+      bubble.classList.add('show');
+      const text = Object.assign(document.createElement('div'), { innerHTML: html }).textContent;
+      let i = 0;
+      msg.textContent = '';
+      typer = setInterval(() => {
+        msg.textContent = text.slice(0, ++i);
+        if (i < text.length) return;
+        clearInterval(typer);
+        msg.innerHTML = html;
+        bubble.classList.toggle('with-actions', withActions);
+      }, reduce ? 0 : 24);
+      autoClose = setTimeout(function close() {
+        if (said !== id) return;
+        if (hovering) { autoClose = setTimeout(close, 2000); return; }
+        hush();
+      }, holdMs);
+      return id;
+    }
+    function hush() {
+      open = false;
+      clearInterval(typer); clearTimeout(autoClose);
+      bubble.classList.remove('show');
+      pauseUntil = performance.now() + 1200;
+    }
+    const offer = () => say("Want Sanket's CV, or want to get in touch?", true);
+
+    bot.addEventListener('click', () => { hop(); open ? hush() : offer(); });
+    kishu.querySelector('.kishu-x').addEventListener('click', hush);
+    kishu.querySelectorAll('.kishu-btn').forEach(b => b.addEventListener('click', () => setTimeout(hush, 250)));
+    bubble.addEventListener('pointerenter', () => { hovering = true; });
+    bubble.addEventListener('pointerleave', () => { hovering = false; });
+
+    addEventListener('load', () => setTimeout(() => {
+      place();
+      kishu.classList.add('on');
+      setTimeout(() => {
+        hop();
+        const hi = say("Hi, I'm <b>Kishu</b> — Sanket's AI.", false);
+        setTimeout(() => { if (open && said === hi) offer(); }, 2600);
+      }, 600);
+    }, 1400));
+
+    setInterval(() => {
+      if (open || !kishu.classList.contains('on') || document.hidden) return;
+      hop();
+      say('Psst — click me for Sanket’s CV.', false, 4000);
+    }, 45000);
+
+    function walk(now) {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (!reduce && !open && kishu.classList.contains('on') && now > pauseUntil) {
+        const dx = target - x;
+        if (Math.abs(dx) < 2) {
+          kishu.classList.remove('walking', 'look-l', 'look-r');
+          bot.style.rotate = '0deg';
+          pauseUntil = now + 1500 + Math.random() * 3500;
+          target = EDGE + Math.random() * (maxX() - EDGE);
+          if (Math.random() < 0.3) hop();
+        } else {
+          x += Math.sign(dx) * Math.min(Math.abs(dx), SPEED * dt);
+          kishu.classList.add('walking');
+          kishu.classList.toggle('look-r', dx > 0);
+          kishu.classList.toggle('look-l', dx < 0);
+          bot.style.rotate = `${dx > 0 ? 4 : -4}deg`;
+          place();
+        }
+      }
+      requestAnimationFrame(walk);
+    }
+    requestAnimationFrame(t => { last = t; walk(t); });
+    addEventListener('resize', () => {
+      x = Math.min(x, maxX()); target = Math.min(target, maxX()); place();
+    });
+    place();
+  }
+
   // Particle network — white on black
   const cv = $('#bg');
   const g = cv.getContext('2d');
