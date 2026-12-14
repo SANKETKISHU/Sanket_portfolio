@@ -98,23 +98,38 @@
     },
   };
 
-  const BW = 160, BH = 52, CX = 200, RY = 92, PAD = 8;
+  // Render: nodes appear in flow order, lines draw in, then green packets
+  // travel each connection and light up the node they reach.
+  const BW = 160, BH = 52, CX = 200, RY = 92, PAD = 8, STEP = 0.9;
+  const liveDiagrams = [];
   $$('[data-diagram]').forEach((wrap, di) => {
     const d = DIAGRAMS[wrap.dataset.diagram];
     if (!d) return;
+    const ids = Object.keys(d.n);
     const nodes = Object.values(d.n);
     const cols = Math.max(...nodes.map(n => n[0])) + 1;
     const rows = Math.max(...nodes.map(n => n[1])) + 1;
     const W = PAD * 2 + (cols - 1) * CX + BW;
     const H = PAD * 2 + (rows - 1) * RY + BH;
-    const pos = n => ({ x: PAD + n[0] * CX, y: PAD + n[1] * RY });
+    const pos = id => ({ x: PAD + d.n[id][0] * CX, y: PAD + d.n[id][1] * RY });
     const mid = `ah${di}`;
 
-    let svg = `<svg class="arch-svg" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" fill="none" role="img">
-      <defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker></defs>`;
+    const level = {};
+    const targets = new Set(d.e.map(e => e[1]));
+    let frontier = ids.filter(id => !targets.has(id));
+    frontier.forEach(id => { level[id] = 0; });
+    while (frontier.length) {
+      const next = [];
+      for (const [a, b] of d.e) {
+        if (frontier.includes(a) && level[b] === undefined) { level[b] = level[a] + 1; next.push(b); }
+      }
+      frontier = next;
+    }
+    ids.forEach(id => { level[id] ??= 0; });
 
-    for (const [a, b] of d.e) {
-      const A = pos(d.n[a]), B = pos(d.n[b]);
+    const pulses = Object.fromEntries(ids.map(id => [id, targets.has(id) ? [] : [0]]));
+    const edges = d.e.map(([a, b]) => {
+      const A = pos(a), B = pos(b);
       let x1, y1, x2, y2;
       if (A.y === B.y) {
         y1 = y2 = A.y + BH / 2;
@@ -123,17 +138,67 @@
         x1 = x2 = A.x + BW / 2;
         if (B.y > A.y) { y1 = A.y + BH; y2 = B.y - 3; } else { y1 = A.y; y2 = B.y + BH + 3; }
       }
-      svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="arch-arrow" marker-end="url(#${mid})"/>`;
-    }
+      const start = level[a] * STEP;
+      pulses[b].push(start + STEP);
+      return { x1, y1, x2, y2, len: Math.hypot(x2 - x1, y2 - y1), start, delay: 0.15 + level[a] * 0.15 };
+    });
+    const T = Math.max(...edges.map(e => e.start)) + STEP + 1.2;
 
-    for (const n of nodes) {
-      const { x, y } = pos(n);
-      svg += `<rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="8" class="arch-box${n[4] ? ' arch-box-accent' : ''}"/>
-        <text x="${x + BW / 2}" y="${y + 21}" class="arch-text">${n[2]}</text>
-        <text x="${x + BW / 2}" y="${y + 37}" class="arch-sub">${n[3]}</text>`;
+    let svg = `<svg class="arch-svg" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" fill="none" role="img">
+      <defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker></defs>`;
+    for (const e of edges) {
+      svg += `<line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" class="arch-arrow" style="--len:${e.len.toFixed(1)};--d:${e.delay}s" marker-end="url(#${mid})"/>`;
     }
+    for (const id of ids) {
+      const n = d.n[id], { x, y } = pos(id);
+      svg += `<g class="arch-node" style="--d:${level[id] * 0.15}s">
+        <rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="8" class="arch-box${n[4] ? ' arch-box-accent' : ''}" data-id="${id}"/>
+        <text x="${x + BW / 2}" y="${y + 21}" class="arch-text">${n[2]}</text>
+        <text x="${x + BW / 2}" y="${y + 37}" class="arch-sub">${n[3]}</text></g>`;
+    }
+    edges.forEach(() => { svg += '<circle class="arch-packet" r="3.2" cx="-20" cy="-20"/>'; });
     wrap.innerHTML = svg + '</svg>';
+
+    liveDiagrams.push({
+      wrap, svg: wrap.querySelector('svg'), edges, pulses, T, t0: null, visible: false,
+      packets: [...wrap.querySelectorAll('.arch-packet')],
+      rects: Object.fromEntries([...wrap.querySelectorAll('rect[data-id]')].map(r => [r.dataset.id, r])),
+    });
   });
+
+  const archIO = new IntersectionObserver(entries => {
+    for (const en of entries) {
+      const D = liveDiagrams.find(x => x.wrap === en.target);
+      D.visible = en.isIntersecting;
+      if (en.isIntersecting && D.t0 === null) {
+        D.svg.classList.add('drawn');
+        D.t0 = performance.now() + 1100;
+      }
+    }
+  }, { threshold: 0.35 });
+  liveDiagrams.forEach(D => archIO.observe(D.wrap));
+
+  const ease = p => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+  function archTick(now) {
+    for (const D of liveDiagrams) {
+      if (!D.visible || D.t0 === null || now < D.t0) continue;
+      const tm = ((now - D.t0) / 1000) % D.T;
+      D.edges.forEach((e, i) => {
+        const p = (tm - e.start) / STEP, c = D.packets[i];
+        if (p >= 0 && p <= 1) {
+          const q = ease(p);
+          c.setAttribute('cx', e.x1 + (e.x2 - e.x1) * q);
+          c.setAttribute('cy', e.y1 + (e.y2 - e.y1) * q);
+          c.style.opacity = p > 0.92 ? (1 - p) / 0.08 : 1;
+        } else c.style.opacity = 0;
+      });
+      for (const id in D.rects) {
+        D.rects[id].classList.toggle('hot', D.pulses[id].some(s => tm >= s && tm < s + 0.5));
+      }
+    }
+    requestAnimationFrame(archTick);
+  }
+  if (!reduce) requestAnimationFrame(archTick);
 
   // Scroll reveal
   const revealTargets = $$(

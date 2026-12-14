@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sanket Choudhary — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 8mm 11mm 6mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font: 9.3pt/1.17 'Carlito', 'Calibri', 'Helvetica Neue', Arial, sans-serif; color: #111; }
+  a { color: #1a56b0; text-decoration: none; }
+  header { text-align: center; margin-bottom: 5px; }
+  h1 { font: 700 21pt/1.05 'Times New Roman', Times, serif; letter-spacing: .5px; }
+  .tag { color: #1f3a5f; font-weight: 700; font-size: 10.8pt; margin-top: 2px; }
+  .contact { font-size: 9.8pt; }
+  .sep { color: #888; margin: 0 5px; }
+  h2 {
+    font-size: 10.4pt; font-weight: 700; text-transform: uppercase;
+    border-bottom: 1px solid #999; margin: 5px 0 2px 10px; padding-bottom: 1px;
+  }
+  .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 2px; }
+  .row b { font-size: 9.8pt; }
+  .row i { font-weight: 700; font-size: 9.3pt; }
+  ul { margin: 1px 0 0 26px; }
+  li { margin-bottom: 0; }
+  p.block, .skills p { margin-left: 10px; }
+  .skills p { margin-bottom: 1px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SANKET CHOUDHARY</h1>
+  <div class="tag">Backend &amp; Automation Engineer <span class="sep">|</span> AWS · Apache Airflow · Python · Java Spring Boot · AI Agents</div>
+  <div class="contact">sanketchoudhary2002@gmail.com<span class="sep">|</span>6299510876<span class="sep">|</span>Bengaluru, India</div>
+  <div class="contact">
+    <a href="https://www.linkedin.com/in/sanket-choudhary-2030a819b">linkedin.com/in/sanket-choudhary-2030a819b</a><span class="sep">|</span>
+    <a href="https://github.com/SANKETKISHU">github.com/SANKETKISHU</a><span class="sep">|</span>
+    <a href="https://sanketkishu.github.io/Sanket_portfolio/">sanketkishu.github.io/Sanket_portfolio</a>
+  </div>
+</header>
+
+<h2>Profile</h2>
+<p class="block">Operation Automation Engineer building the automation layer behind logistics operations: scheduled pipelines in Apache Airflow, event-driven and serverless services on AWS, fraud-verification workflows, full-stack internal tools, MCP servers for AI agents, and customer communication integrations across voice and messaging platforms. Previously led L1–L4 product support, reducing MTTR by 30%.</p>
+
+<h2>Experience</h2>
+
+<div class="row"><b>Blitz — Operation Automation Engineer</b><i>08/2026 – Present &nbsp;|&nbsp; Bengaluru, India</i></div>
+<ul>
+  <li><b>Fraud verification (Pincode Verifier, 0fake Balancer):</b> Built a serverless Lambda that auto-verified ~159K failed-delivery requests since Aug 2026, flagging ~11.5K (~7%) as fake; built an event-driven service routing verification leads to Futwork with secure API sync, ~75% resolved within 5 min and 99.9%+ within 10 min.</li>
+  <li><b>Kaptaan Leads MCP server:</b> Built an MCP server that lets AI agents run rider-activation outreach end-to-end — lead claiming, live pre-send checks before every contact, touch logging, outcome updates, claim release, opt-outs and scoped access keys.</li>
+  <li><b>Rider Retention telecaller platform (rider_retention_call):</b> Designed and shipped a full-stack platform (React + TypeScript, Python REST APIs, CircleCI) for telecallers to call riders who stopped working: ~4.9K calls to ~1K inactive riders, ~32% back on the road.</li>
+  <li><b>Retention ticketing &amp; reporting:</b> Automated ~2.9K retention tickets from data-warehouse call lists and AI call reports with no manual entry; built a node-wise Metabase dashboard tracking ticket status, calls made and riders back at work (~56% reach, ~35% return-to-work).</li>
+  <li><b>Kaptaan WhatsApp agent (AI rider hiring):</b> Building a conversational rider-hiring agent on WhatsApp via Fyno (templates, events, workflow), backed by a pincode-serviceability AWS Lambda that checks Blitz's node-by-pincode API and returns hub details when a pincode is serviceable.</li>
+  <li><b>Futwork CX support integration:</b> Built the end-to-end AWS pipeline (SQS-triggered Lambda, tuned batch size and IAM) pushing leads with shipment context and returning dispositions and recordings to reporting; ~2.5K leads per cycle at ~73% connectivity.</li>
+  <li><b>UCC document automation (Airflow → Plivo):</b> Architected an Airflow pipeline that generates UCC PDFs and delivers them to Plivo via API, replacing a manual upload with retries, failure alerting and run-level monitoring.</li>
+  <li><b>Roster-based call masking:</b> Delivered Plivo number masking with sessions created against the live agent roster, configurable expiry and mid-call extension.</li>
+  <li><b>Rider analytics APIs:</b> Built Java Spring Boot APIs for real-time 30-day activity and rider overviews.</li>
+  <li><b>Fyno &amp; WhatsApp:</b> Own WhatsApp journeys on Fyno with quick-reply flows returning structured JSON to webhooks; automated Fyno billing (daily messaging cost in PostgreSQL, daily and month-end totals on Slack).</li>
+  <li><b>Leads pipeline &amp; tooling:</b> Designing lead tables to replace a Google Sheet workflow; automated recurring workflows on Lambda, SQS, S3 and Airflow, cutting manual effort by ~35%.</li>
+</ul>
+
+<div class="row"><b>Blitz — Lead, Product Support Engineer</b><i>08/2025 – 07/2026 &nbsp;|&nbsp; Bengaluru, India</i></div>
+<ul>
+  <li><b>Reliability:</b> Reduced MTTR by 30% via proactive monitoring, incident triaging and RCA using SQL and Metabase; improved alert response by 40% with CloudWatch alarm automation and Python Lambda alerting.</li>
+  <li><b>Incident ownership:</b> Led L1–L4 incident management as the escalation bridge between support, engineering and vendors, driving RCAs and measurable SLA improvements.</li>
+  <li><b>Production debugging:</b> Diagnosed REST APIs behind AWS API Gateway, validated flows in Postman, and tuned SQS and S3 operations; supported HyperVerge KYC and Razorpay integrations.</li>
+  <li><b>Communication stack &amp; reporting:</b> Managed Fyno notification workflows, debugged Plivo voice workflows for Caller AI, and built Metabase dashboards for operations and leadership.</li>
+</ul>
+
+<div class="row"><b>Blitz — Product Support Engineer, Intern</b><i>01/2025 – 07/2025 &nbsp;|&nbsp; Bengaluru, India</i></div>
+<ul>
+  <li>Real-time troubleshooting and backend support for production logistics services; tested REST APIs in Postman, monitored microservice logs, and built Metabase dashboards.</li>
+  <li>Validated COD and Razorpay/Juspay settlement flows; debugged Plivo voice workflows for Caller AI.</li>
+</ul>
+
+<div class="row"><b>Celebal Technologies — Data Science Intern</b><i>06/2024 – 08/2024 &nbsp;|&nbsp; Jaipur, India</i></div>
+<ul>
+  <li>Built supervised and unsupervised ML models in Python (Pandas, NumPy, Scikit-learn, TensorFlow) with EDA, feature engineering and automated data pipelines.</li>
+</ul>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Automation &amp; Orchestration:</b> Apache Airflow (DAG design, scheduling, monitoring), AWS Lambda, event-driven and serverless pipelines, document automation</p>
+  <p><b>AI &amp; Agents:</b> MCP server development, agent tool design, conversational agents on WhatsApp, AI call-report automation</p>
+  <p><b>Cloud &amp; DevOps:</b> AWS (Lambda, SQS, S3, CloudWatch, API Gateway, IAM basics), Docker, CircleCI</p>
+  <p><b>Languages &amp; Backend:</b> Python, Java (Spring Boot), C, C++, React + TypeScript, REST APIs, webhooks, microservices, PostgreSQL, SQL</p>
+  <p><b>Support &amp; Observability:</b> Incident management (L1–L4), RCA, production debugging, MTTR and SLA optimization, CtrlB, Postman, log analysis</p>
+  <p><b>Data &amp; Reporting:</b> Metabase dashboards and automated reports, Pandas, Data Science / AI-ML fundamentals</p>
+  <p><b>Integrations:</b> Plivo (voice, number masking), Futwork (CX calling), Fyno (WhatsApp), Razorpay, Juspay, HyperVerge, Git &amp; GitHub</p>
+</div>
+
+<h2>Education</h2>
+<div class="row"><b>Manipal University Jaipur — Master of Computer Applications</b><i>08/2023 – 07/2025 &nbsp;|&nbsp; Jaipur, India</i></div>
+<div class="row"><b>Amity University Kolkata — Bachelor of Computer Applications</b><i>08/2020 – 08/2023 &nbsp;|&nbsp; Kolkata, India</i></div>
+
+<h2>Certifications</h2>
+<p class="block">Python for Data Science — IIT Madras (2024) &nbsp;•&nbsp; PCAP: Python Essentials — Cisco (2024) &nbsp;•&nbsp; Java Programming — Duke (2024) &nbsp;•&nbsp; Machine Learning with Python — IBM (2021) &nbsp;•&nbsp; IBM Cloud Essentials (2021)</p>
+
+</body>
+</html>

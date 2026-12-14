@@ -353,12 +353,23 @@ h2 { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.15 'Inter'; letter-spacing: -.02em; 
   fill: #777;
   text-anchor: middle;
 }
-.arch-arrow {
-  stroke: #666; stroke-width: 1.2;
-  stroke-dasharray: 4 3;
-  animation: archFlow 1.2s linear infinite;
+.arch-node {
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .5s ease var(--d), transform .5s ease var(--d);
 }
-@keyframes archFlow { to { stroke-dashoffset: -14; } }
+.arch-arrow {
+  stroke: #555; stroke-width: 1.2; opacity: 0;
+  stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+  transition: stroke-dashoffset .6s ease var(--d), opacity .2s ease var(--d);
+}
+.arch-svg.drawn .arch-node { opacity: 1; transform: none; }
+.arch-svg.drawn .arch-arrow { opacity: 1; stroke-dashoffset: 0; }
+.arch-box { transition: stroke .3s, fill .3s; }
+.arch-box.hot { stroke: rgba(40,200,64,.95); fill: rgba(40,200,64,.14); }
+.arch-packet {
+  fill: #3ddc5a; opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(40,200,64,.9));
+}
 .arch-desc { color: var(--dim); font-size: .82rem; line-height: 1.6; }
 
 /* SKILLS */
