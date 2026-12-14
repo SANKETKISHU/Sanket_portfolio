@@ -322,6 +322,35 @@ h2 { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.15 'Inter'; letter-spacing: -.02em; 
 }
 @media (max-width: 700px) { .proj-grid { grid-template-columns: 1fr; } }
 
+/* === ARCHITECTURE DIAGRAMS === */
+.arch-note { color: var(--mute); font-size: .8rem; margin: -22px 0 28px; font-style: italic; }
+.arch-grid { display: grid; gap: 16px; }
+.arch-card {
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid var(--line); border-radius: 12px;
+  transition: border-color .3s;
+}
+.arch-card:hover { border-color: rgba(255,255,255,.2); }
+.arch-card h4 { font: 600 .95rem 'Inter'; margin-bottom: 14px; }
+.arch-svg { width: 100%; height: auto; display: block; margin-bottom: 14px; }
+.arch-box {
+  fill: rgba(255,255,255,.03);
+  stroke: rgba(255,255,255,.25);
+  stroke-width: 1;
+}
+.arch-box-accent {
+  fill: rgba(40,200,64,.07);
+  stroke: rgba(40,200,64,.5);
+}
+.arch-text {
+  font: 500 11px 'JetBrains Mono', monospace;
+  fill: #ddd;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.arch-arrow { stroke: #555; stroke-width: 1.3; }
+.arch-desc { color: var(--dim); font-size: .82rem; line-height: 1.6; }
+
 /* SKILLS */
 .skills-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px;

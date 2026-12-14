@@ -39,7 +39,7 @@
 
   // Scroll reveal
   const revealTargets = $$(
-    '.sec > *, .hero-center > *, .num, .skill-item, .edu-card, .tl-company, .proj, .certs, .graph-card, .terminal'
+    '.sec > *, .hero-center > *, .num, .skill-item, .edu-card, .tl-company, .proj, .certs, .graph-card, .terminal, .arch-card'
   );
   revealTargets.forEach(el => el.classList.add('reveal'));
 
