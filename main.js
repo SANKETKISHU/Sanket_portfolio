@@ -37,6 +37,104 @@
     setTimeout(tick, delay);
   })();
 
+  // Architecture diagrams — nodes on a grid [col, row, title, subtitle, accent]
+  const DIAGRAMS = {
+    leads: {
+      n: {
+        agent: [0, 0, 'AI Agent', 'MCP client'],
+        mcp:   [1, 0, 'MCP Server', 'tool interface', 1],
+        svc:   [2, 0, 'Leads Service', 'REST API'],
+        db:    [3, 0, 'Lead Store', 'PostgreSQL'],
+        chk:   [1, 1, 'Pre-send Check', 'guardrail'],
+        out:   [2, 1, 'Outreach', 'Meta via Fyno'],
+        log:   [3, 1, 'Touch Log', 'outcomes'],
+      },
+      e: [['agent','mcp'], ['mcp','svc'], ['svc','db'], ['mcp','chk'], ['chk','out'], ['out','log'], ['log','db']],
+    },
+    retention: {
+      n: {
+        act:  [0, 0, 'Rider Activity', 'Spring Boot API'],
+        sch:  [1, 0, 'Scheduler', 'Apache Airflow'],
+        bot:  [2, 0, 'AI Call Bot', 'voice outreach', 1],
+        rep:  [3, 0, 'Call Reports', 'AWS S3'],
+        tkt:  [3, 1, 'Ticket Engine', 'auto-created'],
+        app:  [2, 1, 'Telecaller App', 'React + TypeScript', 1],
+        back: [1, 1, 'Rider Re-engaged', 'back on road'],
+      },
+      e: [['act','sch'], ['sch','bot'], ['bot','rep'], ['rep','tkt'], ['tkt','app'], ['app','back']],
+    },
+    pincode: {
+      n: {
+        fd:  [0, 0, 'Failed Delivery', 'request'],
+        q:   [1, 0, 'Event Queue', 'AWS SQS'],
+        pv:  [2, 0, 'Pincode Verifier', 'AWS Lambda', 1],
+        ok:  [3, 0, 'Auto-Verified', 'closed'],
+        bal: [2, 1, '0fake Balancer', 'AWS Lambda', 1],
+        cx:  [3, 1, 'CX Partners', 'calling pool'],
+        mon: [1, 1, 'Monitoring', 'CloudWatch'],
+      },
+      e: [['fd','q'], ['q','pv'], ['pv','ok'], ['pv','bal'], ['bal','cx'], ['bal','mon']],
+    },
+    masking: {
+      n: {
+        ros:  [0, 0, 'Agent Roster', 'live shift'],
+        ses:  [1, 0, 'Session Manager', 'create · extend', 1],
+        exp:  [2, 0, 'Expiry Job', 'auto cleanup'],
+        cust: [0, 1, 'Customer / Rider', 'caller'],
+        mask: [1, 1, 'Masked Number', 'Plivo'],
+        agt:  [2, 1, 'On-Shift Agent', 'receiver'],
+      },
+      e: [['ros','ses'], ['ses','exp'], ['ses','mask'], ['cust','mask'], ['mask','agt']],
+    },
+    hiring: {
+      n: {
+        cand: [0, 0, 'Candidate', 'Meta (WhatsApp)'],
+        msg:  [1, 0, 'Messaging Layer', 'Fyno'],
+        ai:   [2, 0, 'AI Hiring Agent', 'AWS Lambda', 1],
+        svc:  [3, 0, 'Serviceability', 'pincode check'],
+        onb:  [3, 1, 'Onboarding', 'handoff'],
+      },
+      e: [['cand','msg'], ['msg','ai'], ['ai','svc'], ['svc','onb']],
+    },
+  };
+
+  const BW = 160, BH = 52, CX = 200, RY = 92, PAD = 8;
+  $$('[data-diagram]').forEach((wrap, di) => {
+    const d = DIAGRAMS[wrap.dataset.diagram];
+    if (!d) return;
+    const nodes = Object.values(d.n);
+    const cols = Math.max(...nodes.map(n => n[0])) + 1;
+    const rows = Math.max(...nodes.map(n => n[1])) + 1;
+    const W = PAD * 2 + (cols - 1) * CX + BW;
+    const H = PAD * 2 + (rows - 1) * RY + BH;
+    const pos = n => ({ x: PAD + n[0] * CX, y: PAD + n[1] * RY });
+    const mid = `ah${di}`;
+
+    let svg = `<svg class="arch-svg" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" fill="none" role="img">
+      <defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker></defs>`;
+
+    for (const [a, b] of d.e) {
+      const A = pos(d.n[a]), B = pos(d.n[b]);
+      let x1, y1, x2, y2;
+      if (A.y === B.y) {
+        y1 = y2 = A.y + BH / 2;
+        if (B.x > A.x) { x1 = A.x + BW; x2 = B.x - 3; } else { x1 = A.x; x2 = B.x + BW + 3; }
+      } else {
+        x1 = x2 = A.x + BW / 2;
+        if (B.y > A.y) { y1 = A.y + BH; y2 = B.y - 3; } else { y1 = A.y; y2 = B.y + BH + 3; }
+      }
+      svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="arch-arrow" marker-end="url(#${mid})"/>`;
+    }
+
+    for (const n of nodes) {
+      const { x, y } = pos(n);
+      svg += `<rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="8" class="arch-box${n[4] ? ' arch-box-accent' : ''}"/>
+        <text x="${x + BW / 2}" y="${y + 21}" class="arch-text">${n[2]}</text>
+        <text x="${x + BW / 2}" y="${y + 37}" class="arch-sub">${n[3]}</text>`;
+    }
+    wrap.innerHTML = svg + '</svg>';
+  });
+
   // Scroll reveal
   const revealTargets = $$(
     '.sec > *, .hero-center > *, .num, .skill-item, .edu-card, .tl-company, .proj, .certs, .graph-card, .terminal, .arch-card'

@@ -332,23 +332,33 @@ h2 { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.15 'Inter'; letter-spacing: -.02em; 
 }
 .arch-card:hover { border-color: rgba(255,255,255,.2); }
 .arch-card h4 { font: 600 .95rem 'Inter'; margin-bottom: 14px; }
-.arch-svg { width: 100%; height: auto; display: block; margin-bottom: 14px; }
+.arch-svg-wrap { overflow-x: auto; margin-bottom: 14px; }
+.arch-svg { width: 100%; min-width: 520px; height: auto; display: block; margin: 0 auto; }
 .arch-box {
   fill: rgba(255,255,255,.03);
-  stroke: rgba(255,255,255,.25);
+  stroke: rgba(255,255,255,.22);
   stroke-width: 1;
 }
 .arch-box-accent {
   fill: rgba(40,200,64,.07);
-  stroke: rgba(40,200,64,.5);
+  stroke: rgba(40,200,64,.55);
 }
 .arch-text {
-  font: 500 11px 'JetBrains Mono', monospace;
-  fill: #ddd;
+  font: 600 12px 'Inter', sans-serif;
+  fill: #eee;
   text-anchor: middle;
-  dominant-baseline: middle;
 }
-.arch-arrow { stroke: #555; stroke-width: 1.3; }
+.arch-sub {
+  font: 400 9.5px 'JetBrains Mono', monospace;
+  fill: #777;
+  text-anchor: middle;
+}
+.arch-arrow {
+  stroke: #666; stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  animation: archFlow 1.2s linear infinite;
+}
+@keyframes archFlow { to { stroke-dashoffset: -14; } }
 .arch-desc { color: var(--dim); font-size: .82rem; line-height: 1.6; }
 
 /* SKILLS */
