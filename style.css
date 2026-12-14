@@ -56,7 +56,29 @@ strong { font-weight: 600; }
   padding: 7px 14px; border: 1px solid var(--line); border-radius: 6px; transition: .3s;
 }
 .nav-cv:hover { color: #fff; border-color: rgba(255,255,255,.25); }
-@media (max-width: 768px) { .nav-links { display: none; } .nav { justify-content: flex-end; } }
+.nav-toggle { display: none; }
+@media (max-width: 768px) {
+  .nav { justify-content: space-between; padding: 12px 18px; }
+  .nav-toggle {
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    width: 40px; height: 36px; padding: 0 9px; background: none; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 6px;
+  }
+  .nav-toggle span { display: block; height: 1.5px; background: #ddd; transition: transform .3s; }
+  .nav.open .nav-toggle span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .nav.open .nav-toggle span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+  .nav-links {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 6px 18px 14px;
+    background: rgba(10,10,10,.97); border-bottom: 1px solid var(--line);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .25s, transform .25s, visibility .25s;
+  }
+  .nav-links a { padding: 12px 0; font-size: .95rem; color: #ccc; border-bottom: 1px solid var(--line); }
+  .nav-links a:last-child { border-bottom: 0; }
+  .nav.open { background: rgba(10,10,10,.97); border-bottom: 1px solid var(--line); }
+  .nav.open .nav-links { opacity: 1; visibility: visible; transform: none; }
+}
 
 /* BUTTONS */
 .btn-fill {
@@ -229,18 +251,32 @@ strong { font-weight: 600; }
 .term-cursor { color: #28c840; animation: blink 1s steps(1) infinite; }
 .term-line.blank { height: .4em; }
 
-/* Mobile: stack hero vertically, hide side panels */
+/* Tablet & mobile: profile first, then terminal, then graphs in a row */
 @media (max-width: 1024px) {
   .hero {
     grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    text-align: center;
-    padding: 100px 24px 60px;
+    text-align: center; gap: 28px;
+    padding: 96px 20px 48px;
   }
-  .hero-side { display: none; }
   .hero-center { order: 1; }
+  .hero-right { order: 2; align-items: center; }
+  .hero-left {
+    order: 3; flex-direction: row; justify-content: center;
+    align-items: stretch; gap: 10px;
+  }
+  .terminal { width: 100%; max-width: 460px; text-align: left; }
+  .graph-card { width: auto; flex: 1 1 0; min-width: 0; max-width: 220px; text-align: left; }
 }
-@media (max-width: 600px) { .hero-photo img { width: 200px; } }
+@media (max-width: 600px) {
+  .hero-photo img { width: 210px; }
+  .hero-desc { font-size: .86rem; }
+  .hero-actions { justify-content: center; }
+  .hero-links { gap: 16px; }
+  .graph-card { padding: 10px 10px 8px; }
+  .graph-label { font-size: .5rem; letter-spacing: .04em; min-height: 2.2em; }
+  .line-chart, .bar-chart { height: 40px; }
+  .term-line { font-size: .62rem; }
+}
 
 /* SECTIONS */
 .sec { padding: 80px clamp(24px, 6vw, 90px); max-width: 1100px; margin: auto; }
@@ -333,7 +369,7 @@ h2 { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.15 'Inter'; letter-spacing: -.02em; 
 .arch-card:hover { border-color: rgba(255,255,255,.2); }
 .arch-card h4 { font: 600 .95rem 'Inter'; margin-bottom: 14px; }
 .arch-svg-wrap { overflow-x: auto; margin-bottom: 14px; }
-.arch-svg { width: 100%; min-width: 520px; height: auto; display: block; margin: 0 auto; }
+.arch-svg { width: 100%; height: auto; display: block; margin: 0 auto; }
 .arch-box {
   fill: rgba(255,255,255,.03);
   stroke: rgba(255,255,255,.22);
@@ -435,7 +471,7 @@ h2 { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.15 'Inter'; letter-spacing: -.02em; 
 
 /* === KISHU — pixel AI guide === */
 .kishu {
-  position: fixed; left: 0; bottom: 14px; z-index: 150; width: 56px;
+  position: fixed; left: 0; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 150; width: 56px;
   transform: translateX(var(--x, 0px));
   pointer-events: none;
 }
@@ -471,26 +507,24 @@ h2 { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.15 'Inter'; letter-spacing: -.02em; 
 @keyframes kHop { 40% { transform: translateY(-14px); } 70% { transform: translateY(0) scaleY(.9); } }
 
 .kishu-bubble {
-  position: absolute; bottom: calc(100% + 12px); right: -6px;
-  width: max-content; max-width: min(270px, calc(100vw - 28px));
+  position: absolute; bottom: calc(100% + 12px); left: var(--bl, -210px);
+  width: min(272px, calc(100vw - 24px));
   padding: 12px 14px; border-radius: 12px;
   background: #141414; border: 1px solid rgba(255,255,255,.14);
   box-shadow: 0 12px 32px rgba(0,0,0,.55);
-  opacity: 0; transform: translateY(6px) scale(.96); transform-origin: bottom right;
+  opacity: 0; transform: translateY(6px) scale(.96); transform-origin: calc(var(--tl, 230px) + 5px) 100%;
   transition: opacity .25s, transform .25s;
 }
 .kishu-bubble::after {
-  content: ""; position: absolute; bottom: -6px; right: 28px;
+  content: ""; position: absolute; bottom: -6px; left: var(--tl, 230px);
   width: 10px; height: 10px; background: #141414;
   border-right: 1px solid rgba(255,255,255,.14); border-bottom: 1px solid rgba(255,255,255,.14);
   transform: rotate(45deg);
 }
-.kishu.left .kishu-bubble { right: auto; left: -6px; transform-origin: bottom left; }
-.kishu.left .kishu-bubble::after { right: auto; left: 28px; }
 .kishu-bubble.show { opacity: 1; transform: none; }
 .kishu-msg { font: 500 .86rem/1.45 'Inter', sans-serif; color: #eee; padding-right: 16px; min-height: 1.45em; }
 .kishu-msg b { color: #D97757; font-weight: 700; }
-.kishu-actions { display: none; gap: 8px; margin-top: 10px; }
+.kishu-actions { display: none; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .kishu-bubble.with-actions .kishu-actions { display: flex; }
 .kishu-btn {
   font: 600 .74rem 'Inter', sans-serif; white-space: nowrap;
@@ -505,3 +539,13 @@ h2 { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.15 'Inter'; letter-spacing: -.02em; 
   color: #777; font-size: 16px; line-height: 1; cursor: pointer;
 }
 .kishu-x:hover { color: #fff; }
+
+/* Phone spacing */
+@media (max-width: 600px) {
+  .sec { padding: 56px 20px; }
+  .sec-label { margin-bottom: 24px; }
+  .skills-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .skill-item { padding: 16px 6px 12px; }
+  .skill-icon { width: 28px; height: 28px; }
+  .contact-sec { padding-bottom: 90px; }
+}

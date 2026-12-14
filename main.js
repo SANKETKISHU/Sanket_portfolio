@@ -99,19 +99,21 @@
   };
 
   // Render: nodes appear in flow order, lines draw in, then green packets
-  // travel each connection and light up the node they reach.
-  const BW = 160, BH = 52, CX = 200, RY = 92, PAD = 8, STEP = 0.9;
-  const liveDiagrams = [];
-  $$('[data-diagram]').forEach((wrap, di) => {
+  // travel each connection and light up the node they reach. On narrow
+  // screens the grid is transposed so the flow reads top-to-bottom.
+  const BW = 160, BH = 52, PAD = 8, STEP = 0.9;
+  const isNarrow = wrap => wrap.clientWidth < 560;
+
+  function buildDiagram(wrap, di, vertical) {
     const d = DIAGRAMS[wrap.dataset.diagram];
-    if (!d) return;
     const ids = Object.keys(d.n);
-    const nodes = Object.values(d.n);
-    const cols = Math.max(...nodes.map(n => n[0])) + 1;
-    const rows = Math.max(...nodes.map(n => n[1])) + 1;
+    const cell = id => (vertical ? [d.n[id][1], d.n[id][0]] : [d.n[id][0], d.n[id][1]]);
+    const CX = vertical ? 186 : 200, RY = vertical ? 82 : 92;
+    const cols = Math.max(...ids.map(id => cell(id)[0])) + 1;
+    const rows = Math.max(...ids.map(id => cell(id)[1])) + 1;
     const W = PAD * 2 + (cols - 1) * CX + BW;
     const H = PAD * 2 + (rows - 1) * RY + BH;
-    const pos = id => ({ x: PAD + d.n[id][0] * CX, y: PAD + d.n[id][1] * RY });
+    const pos = id => ({ x: PAD + cell(id)[0] * CX, y: PAD + cell(id)[1] * RY });
     const mid = `ah${di}`;
 
     const level = {};
@@ -142,7 +144,6 @@
       pulses[b].push(start + STEP);
       return { x1, y1, x2, y2, len: Math.hypot(x2 - x1, y2 - y1), start, delay: 0.15 + level[a] * 0.15 };
     });
-    const T = Math.max(...edges.map(e => e.start)) + STEP + 1.2;
 
     let svg = `<svg class="arch-svg" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" fill="none" role="img">
       <defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker></defs>`;
@@ -159,11 +160,30 @@
     edges.forEach(() => { svg += '<circle class="arch-packet" r="3.2" cx="-20" cy="-20"/>'; });
     wrap.innerHTML = svg + '</svg>';
 
-    liveDiagrams.push({
-      wrap, svg: wrap.querySelector('svg'), edges, pulses, T, t0: null, visible: false,
+    return {
+      vertical, edges, pulses,
+      T: Math.max(...edges.map(e => e.start)) + STEP + 1.2,
+      svg: wrap.querySelector('svg'),
       packets: [...wrap.querySelectorAll('.arch-packet')],
       rects: Object.fromEntries([...wrap.querySelectorAll('rect[data-id]')].map(r => [r.dataset.id, r])),
-    });
+    };
+  }
+
+  const liveDiagrams = $$('[data-diagram]')
+    .filter(wrap => DIAGRAMS[wrap.dataset.diagram])
+    .map((wrap, di) => ({ wrap, di, t0: null, visible: false, ...buildDiagram(wrap, di, isNarrow(wrap)) }));
+
+  let archResize = 0;
+  addEventListener('resize', () => {
+    clearTimeout(archResize);
+    archResize = setTimeout(() => {
+      for (const D of liveDiagrams) {
+        const v = isNarrow(D.wrap);
+        if (v === D.vertical) continue;
+        Object.assign(D, buildDiagram(D.wrap, D.di, v));
+        if (D.t0 !== null) D.svg.classList.add('drawn');
+      }
+    }, 150);
   });
 
   const archIO = new IntersectionObserver(entries => {
@@ -175,7 +195,7 @@
         D.t0 = performance.now() + 1100;
       }
     }
-  }, { threshold: 0.35 });
+  }, { threshold: 0.25 });
   liveDiagrams.forEach(D => archIO.observe(D.wrap));
 
   const ease = p => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
@@ -235,6 +255,15 @@
 
   // Nav scroll
   const nav = $('#nav');
+  const navToggle = $('#navToggle');
+  const setMenu = open => {
+    nav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  navToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $$('.nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
   const bar = $('#progress');
   addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', scrollY > 50);
@@ -246,7 +275,12 @@
   if (termBody) {
     const lines = [...termBody.children];
     let idx = 0;
-    setTimeout(runTerminal, 1800);
+    const termIO = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      termIO.disconnect();
+      setTimeout(runTerminal, 900);
+    }, { threshold: 0.4 });
+    termIO.observe(termBody);
 
     function runTerminal() {
       if (idx >= lines.length) return;
@@ -304,7 +338,11 @@
 
     const place = () => {
       kishu.style.setProperty('--x', `${x}px`);
-      kishu.classList.toggle('left', x < innerWidth / 2);
+      const bw = bubble.offsetWidth, botMid = x + SIZE / 2;
+      const absLeft = Math.min(Math.max(botMid - bw + 34, 10), innerWidth - 10 - bw);
+      const tail = Math.min(Math.max(botMid - absLeft - 5, 14), bw - 24);
+      kishu.style.setProperty('--bl', `${absLeft - x}px`);
+      kishu.style.setProperty('--tl', `${tail}px`);
     };
     const hop = () => { art.classList.remove('hop'); void art.getBoundingClientRect(); art.classList.add('hop'); };
 
