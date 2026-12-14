@@ -143,14 +143,22 @@ strong { font-weight: 600; }
   font: 400 clamp(.78rem, 1.1vw, .9rem) 'JetBrains Mono'; color: var(--mute);
   min-height: 1.4em; margin-bottom: 14px;
 }
-.caret { color: var(--mute); animation: blink 1s steps(1) infinite; font-weight: 300; }
+#typed { display: inline-block; transition: opacity .35s, transform .35s; }
+#typed.swap { opacity: 0; transform: translateY(4px); }
 @keyframes blink { 50% { opacity: 0; } }
 .hero-role {
   font: 600 clamp(1rem, 1.6vw, 1.25rem) 'Inter'; color: #fff;
   letter-spacing: -.01em; margin-bottom: 4px;
 }
 .hero-desc { max-width: 440px; color: var(--dim); font-size: .88rem; margin-bottom: 24px; }
-.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
+.hero-stack {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; margin: 0 0 20px; max-width: 460px;
+}
+.hero-stack li {
+  font: 400 .7rem 'JetBrains Mono'; color: var(--dim);
+  padding: 4px 9px; border: 1px solid var(--line); border-radius: 4px;
+}
 .hero-links {
   display: flex; gap: 22px;
   font: 400 .78rem 'JetBrains Mono'; color: var(--mute);
@@ -586,3 +594,24 @@ h2 { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.15 'Inter'; letter-spacing: -.02em; 
   .pill { font-size: .76rem; padding: 5px 10px; }
   .contact-sec { padding-bottom: 90px; }
 }
+
+/* Case study extras */
+.case-overview { color: #ccc; font-size: .9rem; line-height: 1.6; margin-top: -6px; }
+.case-more { border-top: 1px solid var(--line); padding-top: 12px; }
+.case-more summary {
+  cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px;
+  font: 500 .76rem 'JetBrains Mono'; color: var(--dim); transition: color .3s;
+}
+.case-more summary::-webkit-details-marker { display: none; }
+.case-more summary::after { content: "+"; font-size: .95rem; line-height: 1; }
+.case-more[open] summary::after { content: "−"; }
+.case-more summary:hover, .case-more[open] summary { color: #fff; }
+.case-more summary:focus-visible { outline: 1px solid rgba(255,255,255,.4); outline-offset: 4px; border-radius: 2px; }
+.case-more .case-body { margin-top: 14px; }
+
+/* Experience bullet points */
+.tl-points { list-style: none; display: grid; gap: 8px; }
+.tl-points li { position: relative; padding-left: 16px; color: var(--dim); font-size: .88rem; line-height: 1.6; }
+.tl-points li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--mute); }
+.tl-points b { color: #ddd; font-weight: 500; }
+@media (max-width: 1024px) { .hero-stack { justify-content: center; margin-left: auto; margin-right: auto; } }

@@ -19,61 +19,66 @@
   // Loader
   window.addEventListener('load', () => setTimeout(() => $('#loader').classList.add('done'), 700));
 
-  // Typing
+  // Rotating focus line — swaps whole phrases with a fade, never empty
   const roles = [
-    'AWS · Lambda · SQS · Airflow',
-    'Python · Java Spring Boot',
-    'AI agents & MCP servers',
-    'Event-driven automation',
+    'Event-driven systems on AWS',
+    'Airflow pipelines & serverless automation',
+    'MCP servers & AI integrations',
+    'Python · Java Spring Boot APIs',
   ];
   const typed = $('#typed');
-  let ri = 0, ci = 0, deleting = false;
-  (function tick() {
-    const word = roles[ri];
-    typed.textContent = word.slice(0, ci += deleting ? -1 : 1);
-    let delay = deleting ? 28 : 55;
-    if (!deleting && ci === word.length) { deleting = true; delay = 1800; }
-    else if (deleting && ci === 0) { deleting = false; ri = (ri + 1) % roles.length; delay = 350; }
-    setTimeout(tick, delay);
-  })();
+  if (typed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ri = 0;
+    typed.textContent = roles[0];
+    setInterval(() => {
+      typed.classList.add('swap');
+      setTimeout(() => {
+        ri = (ri + 1) % roles.length;
+        typed.textContent = roles[ri];
+        typed.classList.remove('swap');
+      }, 350);
+    }, 3200);
+  }
 
   // Architecture diagrams — nodes on a grid [col, row, title, subtitle, accent]
   const DIAGRAMS = {
     leads: {
       n: {
-        agent: [0, 0, 'AI Agent', 'MCP client'],
+        agent: [0, 0, 'MCP Client', 'AI agent'],
         mcp:   [1, 0, 'MCP Server', 'tool interface', 1],
-        svc:   [2, 0, 'Leads Service', 'REST API'],
-        db:    [3, 0, 'Lead Store', 'PostgreSQL'],
-        chk:   [1, 1, 'Pre-send Check', 'guardrail'],
+        tools: [2, 0, 'Tools', 'claim · check · log'],
+        svc:   [3, 0, 'Leads Service', 'REST API'],
+        db:    [3, 1, 'Lead Store', 'PostgreSQL'],
         out:   [2, 1, 'Outreach', 'Meta via Fyno'],
-        log:   [3, 1, 'Touch Log', 'outcomes'],
+        chk:   [1, 1, 'Pre-send Check', 'guardrail'],
       },
-      e: [['agent','mcp'], ['mcp','svc'], ['svc','db'], ['mcp','chk'], ['chk','out'], ['out','log'], ['log','db']],
+      e: [['agent','mcp'], ['mcp','tools'], ['tools','svc'], ['svc','db'], ['mcp','chk'], ['chk','out'], ['out','db']],
     },
     retention: {
       n: {
-        act:  [0, 0, 'Rider Activity', 'Spring Boot API'],
-        sch:  [1, 0, 'Scheduler', 'Apache Airflow'],
-        bot:  [2, 0, 'AI Call Bot', 'voice outreach', 1],
-        rep:  [3, 0, 'Call Reports', 'AWS S3'],
-        tkt:  [3, 1, 'Ticket Engine', 'auto-created'],
+        list: [0, 0, 'Call Lists', 'data warehouse'],
+        bot:  [1, 0, 'AI Voice Bot', 'Plivo voice'],
+        ai:   [2, 0, 'AI Report Processor', 'call analysis', 1],
+        tkt:  [3, 0, 'Ticket Engine', 'auto-created'],
+        api:  [3, 1, 'Backend APIs', 'Python REST'],
         app:  [2, 1, 'Telecaller App', 'React + TypeScript', 1],
         back: [1, 1, 'Rider Re-engaged', 'back on road'],
+        dash: [0, 1, 'Outcome Tracking', 'Metabase'],
       },
-      e: [['act','sch'], ['sch','bot'], ['bot','rep'], ['rep','tkt'], ['tkt','app'], ['app','back']],
+      e: [['list','bot'], ['bot','ai'], ['ai','tkt'], ['tkt','api'], ['api','app'], ['app','back'], ['back','dash']],
     },
     pincode: {
       n: {
-        fd:  [0, 0, 'Failed Delivery', 'request'],
+        fd:  [0, 0, 'Incoming Request', 'failed delivery'],
         q:   [1, 0, 'Event Queue', 'AWS SQS'],
-        pv:  [2, 0, 'Pincode Verifier', 'AWS Lambda', 1],
-        ok:  [3, 0, 'Auto-Verified', 'closed'],
+        pv:  [2, 0, 'Verification', 'AWS Lambda', 1],
+        ext: [3, 0, 'Pincode Check', 'serviceability data'],
+        ok:  [3, 1, 'Auto-Verified', 'closed'],
         bal: [2, 1, '0fake Balancer', 'AWS Lambda', 1],
-        cx:  [3, 1, 'CX Partners', 'calling pool'],
-        mon: [1, 1, 'Monitoring', 'CloudWatch'],
+        cx:  [1, 1, 'CX Partners', 'Futwork calling'],
+        res: [0, 1, 'Verification Result', 'synced back'],
       },
-      e: [['fd','q'], ['q','pv'], ['pv','ok'], ['pv','bal'], ['bal','cx'], ['bal','mon']],
+      e: [['fd','q'], ['q','pv'], ['pv','ext'], ['ext','ok'], ['pv','bal'], ['bal','cx'], ['cx','res']],
     },
     masking: {
       n: {
@@ -98,13 +103,14 @@
     },
     airflow: {
       n: {
-        dag:   [0, 0, 'Scheduled DAG', 'Apache Airflow'],
+        dag:   [0, 0, 'Airflow DAG', 'scheduled'],
         gen:   [1, 0, 'PDF Generator', 'UCC documents'],
-        send:  [2, 0, 'API Delivery', 'Plivo', 1],
-        ok:    [3, 0, 'Run Monitoring', 'per-run status'],
-        retry: [2, 1, 'Retry & Alert', 'on failure'],
+        s3:    [2, 0, 'Storage', 'AWS S3'],
+        api:   [3, 0, 'External API', 'Plivo', 1],
+        retry: [3, 1, 'Retry & Alert', 'on failure'],
+        mon:   [2, 1, 'Run Monitoring', 'per-run status'],
       },
-      e: [['dag','gen'], ['gen','send'], ['send','ok'], ['send','retry']],
+      e: [['dag','gen'], ['gen','s3'], ['s3','api'], ['api','retry'], ['retry','mon']],
     },
     futwork: {
       n: {
